@@ -305,13 +305,27 @@ function AnalogClock({ hour, minute }: { hour: number; minute: number }) {
     <div className="mt-2 flex items-center justify-center rounded-3xl bg-white p-6 shadow-xl">
       <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`}>
         <circle cx={c} cy={c} r={c - 6} fill="#fff" stroke="#1e293b" strokeWidth="6" />
-        {Array.from({ length: 12 }).map((_, i) => {
-          const a = (i / 12) * 360 - 90;
-          const x1 = c + Math.cos(rad(a)) * (c - 18);
-          const y1 = c + Math.sin(rad(a)) * (c - 18);
-          const x2 = c + Math.cos(rad(a)) * (c - 30);
-          const y2 = c + Math.sin(rad(a)) * (c - 30);
-          return <line key={i} x1={x1} y1={y1} x2={x2} y2={y2} stroke="#1e293b" strokeWidth="3" />;
+        {Array.from({ length: 60 }).map((_, i) => {
+          const a = (i / 60) * 360 - 90;
+          const isHourMark = i % 5 === 0;
+          const outerRadius = c - 12;
+          const innerRadius = isHourMark ? c - 30 : c - 20;
+          const x1 = c + Math.cos(rad(a)) * outerRadius;
+          const y1 = c + Math.sin(rad(a)) * outerRadius;
+          const x2 = c + Math.cos(rad(a)) * innerRadius;
+          const y2 = c + Math.sin(rad(a)) * innerRadius;
+          return (
+            <line
+              key={i}
+              x1={x1}
+              y1={y1}
+              x2={x2}
+              y2={y2}
+              stroke={isHourMark ? "#1e293b" : "#64748b"}
+              strokeWidth={isHourMark ? 4 : 1.5}
+              strokeLinecap="round"
+            />
+          );
         })}
         {Array.from({ length: 12 }).map((_, i) => {
           const num = i + 1;

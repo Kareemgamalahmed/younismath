@@ -9,61 +9,21 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as TraceRouteImport } from './routes/trace'
-import { Route as RaceRouteImport } from './routes/race'
-import { Route as ParentRouteImport } from './routes/parent'
-import { Route as NourRouteImport } from './routes/nour'
-import { Route as MathRouteImport } from './routes/math'
-import { Route as HourRouteImport } from './routes/hour'
-import { Route as HistoryRouteImport } from './routes/history'
-import { Route as HiddenRouteImport } from './routes/hidden'
-import { Route as CashierRouteImport } from './routes/cashier'
-import { Route as ArabicRouteImport } from './routes/arabic'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ArabicRouteImport } from './routes/arabic'
+import { Route as CashierRouteImport } from './routes/cashier'
+import { Route as HiddenRouteImport } from './routes/hidden'
+import { Route as HistoryRouteImport } from './routes/history'
+import { Route as HourRouteImport } from './routes/hour'
+import { Route as MathRouteImport } from './routes/math'
+import { Route as NourRouteImport } from './routes/nour'
+import { Route as ParentRouteImport } from './routes/parent'
+import { Route as RaceRouteImport } from './routes/race'
+import { Route as TraceRouteImport } from './routes/trace'
 
-const TraceRoute = TraceRouteImport.update({
-  id: '/trace',
-  path: '/trace',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const RaceRoute = RaceRouteImport.update({
-  id: '/race',
-  path: '/race',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ParentRoute = ParentRouteImport.update({
-  id: '/parent',
-  path: '/parent',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const NourRoute = NourRouteImport.update({
-  id: '/nour',
-  path: '/nour',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const MathRoute = MathRouteImport.update({
-  id: '/math',
-  path: '/math',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const HourRoute = HourRouteImport.update({
-  id: '/hour',
-  path: '/hour',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const HistoryRoute = HistoryRouteImport.update({
-  id: '/history',
-  path: '/history',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const HiddenRoute = HiddenRouteImport.update({
-  id: '/hidden',
-  path: '/hidden',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const CashierRoute = CashierRouteImport.update({
-  id: '/cashier',
-  path: '/cashier',
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ArabicRoute = ArabicRouteImport.update({
@@ -71,9 +31,49 @@ const ArabicRoute = ArabicRouteImport.update({
   path: '/arabic',
   getParentRoute: () => rootRouteImport,
 } as any)
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
+const CashierRoute = CashierRouteImport.update({
+  id: '/cashier',
+  path: '/cashier',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HiddenRoute = HiddenRouteImport.update({
+  id: '/hidden',
+  path: '/hidden',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HistoryRoute = HistoryRouteImport.update({
+  id: '/history',
+  path: '/history',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HourRoute = HourRouteImport.update({
+  id: '/hour',
+  path: '/hour',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MathRoute = MathRouteImport.update({
+  id: '/math',
+  path: '/math',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NourRoute = NourRouteImport.update({
+  id: '/nour',
+  path: '/nour',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ParentRoute = ParentRouteImport.update({
+  id: '/parent',
+  path: '/parent',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RaceRoute = RaceRouteImport.update({
+  id: '/race',
+  path: '/race',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TraceRoute = TraceRouteImport.update({
+  id: '/trace',
+  path: '/trace',
   getParentRoute: () => rootRouteImport,
 } as any)
 
@@ -175,67 +175,11 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/trace': {
-      id: '/trace'
-      path: '/trace'
-      fullPath: '/trace'
-      preLoaderRoute: typeof TraceRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/race': {
-      id: '/race'
-      path: '/race'
-      fullPath: '/race'
-      preLoaderRoute: typeof RaceRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/parent': {
-      id: '/parent'
-      path: '/parent'
-      fullPath: '/parent'
-      preLoaderRoute: typeof ParentRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/nour': {
-      id: '/nour'
-      path: '/nour'
-      fullPath: '/nour'
-      preLoaderRoute: typeof NourRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/math': {
-      id: '/math'
-      path: '/math'
-      fullPath: '/math'
-      preLoaderRoute: typeof MathRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/hour': {
-      id: '/hour'
-      path: '/hour'
-      fullPath: '/hour'
-      preLoaderRoute: typeof HourRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/history': {
-      id: '/history'
-      path: '/history'
-      fullPath: '/history'
-      preLoaderRoute: typeof HistoryRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/hidden': {
-      id: '/hidden'
-      path: '/hidden'
-      fullPath: '/hidden'
-      preLoaderRoute: typeof HiddenRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/cashier': {
-      id: '/cashier'
-      path: '/cashier'
-      fullPath: '/cashier'
-      preLoaderRoute: typeof CashierRouteImport
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/arabic': {
@@ -245,11 +189,67 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ArabicRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
+    '/cashier': {
+      id: '/cashier'
+      path: '/cashier'
+      fullPath: '/cashier'
+      preLoaderRoute: typeof CashierRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/hidden': {
+      id: '/hidden'
+      path: '/hidden'
+      fullPath: '/hidden'
+      preLoaderRoute: typeof HiddenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/history': {
+      id: '/history'
+      path: '/history'
+      fullPath: '/history'
+      preLoaderRoute: typeof HistoryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/hour': {
+      id: '/hour'
+      path: '/hour'
+      fullPath: '/hour'
+      preLoaderRoute: typeof HourRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/math': {
+      id: '/math'
+      path: '/math'
+      fullPath: '/math'
+      preLoaderRoute: typeof MathRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/nour': {
+      id: '/nour'
+      path: '/nour'
+      fullPath: '/nour'
+      preLoaderRoute: typeof NourRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/parent': {
+      id: '/parent'
+      path: '/parent'
+      fullPath: '/parent'
+      preLoaderRoute: typeof ParentRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/race': {
+      id: '/race'
+      path: '/race'
+      fullPath: '/race'
+      preLoaderRoute: typeof RaceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/trace': {
+      id: '/trace'
+      path: '/trace'
+      fullPath: '/trace'
+      preLoaderRoute: typeof TraceRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
