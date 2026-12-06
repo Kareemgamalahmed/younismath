@@ -1,0 +1,20 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1796577602403,
+      "tag": "0000_restrict_score_history_to_device_session",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796577735617,
+      "tag": "0001_remove_public_score_reads",
+      "breakpoints": true
+    }
+  ]
+}

@@ -26,7 +26,8 @@ export function getSessionId(): string {
   if (typeof window === "undefined") return "ssr";
   let id = localStorage.getItem("kid_session_id");
   if (!id) {
-    id = Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
+    id = globalThis.crypto?.randomUUID?.() ??
+      Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
     localStorage.setItem("kid_session_id", id);
   }
   return id;

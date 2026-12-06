@@ -1,0 +1,1 @@
+DROP POLICY "Read own device scores" ON public.scores;

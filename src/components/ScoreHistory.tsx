@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
-import { supabase } from "@/integrations/supabase/client";
 import { getSessionId } from "@/lib/kid";
+import { getScoreHistory } from "@/lib/scores.functions";
 
 type Row = {
   id: string;
@@ -23,15 +23,14 @@ export function ScoreHistory({ lesson, refreshKey }: { lesson?: string; refreshK
     let cancelled = false;
     (async () => {
       const sessionId = getSessionId();
-      let q = supabase
-        .from("scores")
-        .select("id,lesson,correct,total,created_at")
-        .eq("session_id", sessionId)
-        .order("created_at", { ascending: false })
-        .limit(10);
-      if (lesson) q = q.eq("lesson", lesson);
-      const { data } = await q;
-      if (!cancelled && data) setRows(data as Row[]);
+      try {
+        const data = await getScoreHistory({
+          data: lesson ? { sessionId, lesson } : { sessionId },
+        });
+        if (!cancelled) setRows(data);
+      } catch {
+        if (!cancelled) setRows([]);
+      }
     })();
     return () => {
       cancelled = true;
