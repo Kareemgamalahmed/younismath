@@ -4,6 +4,16 @@ import { getHiddenModules, type ModuleId } from "@/lib/modules";
 
 export const Route = createFileRoute("/")({
   component: Home,
+  head: () => ({
+    meta: [
+      { title: "Younis Learning — Kids’ Activities" },
+      { name: "description", content: "Playful math, Arabic, pizza fractions and learning activities for kids." },
+      { property: "og:title", content: "Younis Learning — Kids’ Activities" },
+      { property: "og:description", content: "Playful math, Arabic, pizza fractions and learning activities for kids." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
+    ],
+  }),
 });
 
 function Home() {
@@ -20,6 +30,19 @@ function Home() {
       </div>
 
       <div className="grid w-full max-w-3xl grid-cols-1 gap-6 sm:grid-cols-3">
+        <a
+          href="/pizza_fractions.html"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Pizza Fractions (opens in a new tab)"
+          className="group flex flex-col items-center gap-4 rounded-3xl bg-card p-8 shadow-2xl transition hover:scale-105 focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-ring"
+        >
+          <div aria-hidden="true" className="flex h-32 w-32 items-center justify-center rounded-full bg-accent text-6xl shadow-lg transition group-hover:rotate-6">
+            🍕
+          </div>
+          <div className="text-2xl font-extrabold text-foreground">Pizza Fractions</div>
+          <div className="text-sm text-muted-foreground">Learn fractions · Opens in a new tab ↗</div>
+        </a>
         {show("math") && (
           <Link
             to="/math"

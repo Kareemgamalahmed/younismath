@@ -1,0 +1,1394 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#FF9F1C">
+<title>بيتزا الكسور 🍕 — اتعلّم النص والربع والثلث باللعب</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#FFF7EC; --cream2:#FFE8CC; --surface:#FFFDF8; --surface2:#FFF3E2;
+  --line:#F0DCC0; --ink:#42260F; --ink2:#8B6A46;
+  --crust:#E8862E; --crust-d:#B85E10; --cheese:#FFC53D; --cheese-l:#FFE7A6;
+  --tomato:#FF5A4E; --tomato-d:#D22F22; --tomato-l:#FFE7E4;
+  --basil:#2FBF71; --basil-d:#17864B; --basil-l:#E4F8EC;
+  --berry:#3E7BFA; --berry-d:#2456C7; --berry-l:#E5EDFF;
+  --grape:#9B5DE5; --grape-d:#7A41BE; --candy:#FF7BAC;
+  --warn:#FFB020; --warn-d:#C97F0A; --warn-l:#FFF3DC;
+  --r-lg:26px; --r-md:18px;
+  --shadow:0 12px 26px rgba(120,72,20,.14);
+  --reader-h:118px;
+}
+*{box-sizing:border-box;margin:0;padding:0;scrollbar-width:thin;scrollbar-color:var(--crust) var(--cream2)}
+::-webkit-scrollbar{width:11px;height:11px}
+::-webkit-scrollbar-track{background:var(--cream2);border-radius:9px}
+::-webkit-scrollbar-thumb{background:linear-gradient(var(--cheese),var(--crust));border-radius:9px;border:2px solid var(--cream2)}
+::-webkit-scrollbar-thumb:hover{background:linear-gradient(var(--crust),var(--crust-d))}
+html{scroll-behavior:smooth}
+body{
+  font-family:"Baloo Bhaijaan 2","Segoe UI",Tahoma,sans-serif;
+  color:var(--ink);font-size:18px;line-height:1.6;min-height:100vh;overflow-x:hidden;
+  background:var(--cream);-webkit-tap-highlight-color:transparent;
+}
+.bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.bg-mesh{position:absolute;inset:-10%;
+  background:
+    radial-gradient(46rem 34rem at 108% -8%, #FFD98F 0%, transparent 62%),
+    radial-gradient(40rem 32rem at -14% 22%, #FFD3E2 0%, transparent 58%),
+    radial-gradient(44rem 36rem at 30% 116%, #CFE3FF 0%, transparent 60%),
+    radial-gradient(30rem 26rem at 82% 78%, #D8F5DF 0%, transparent 62%),
+    linear-gradient(168deg,#FFF8EE,#FFEFD9);
+  animation:meshDrift 26s ease-in-out infinite alternate}
+@keyframes meshDrift{to{transform:translate3d(-2%,1.5%,0) scale(1.06)}}
+.bg-gingham{position:absolute;inset:0;opacity:.05;
+  background-image:
+    repeating-linear-gradient(0deg,var(--tomato-d) 0 26px,transparent 26px 52px),
+    repeating-linear-gradient(90deg,var(--tomato-d) 0 26px,transparent 26px 52px)}
+.bg-grain{position:absolute;inset:0;opacity:.05;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.bg-floats span{position:absolute;opacity:.16;animation:floaty 15s ease-in-out infinite alternate}
+.bg-floats span:nth-child(1){top:11%;right:5%;font-size:54px}
+.bg-floats span:nth-child(2){top:36%;left:3%;font-size:42px;animation-delay:-4s}
+.bg-floats span:nth-child(3){bottom:22%;right:8%;font-size:48px;animation-delay:-8s}
+.bg-floats span:nth-child(4){bottom:12%;left:11%;font-size:38px;animation-delay:-2s}
+.bg-floats span:nth-child(5){top:62%;right:46%;font-size:32px;animation-delay:-6s}
+.bg-floats span:nth-child(6){top:6%;left:36%;font-size:34px;animation-delay:-11s}
+@keyframes floaty{from{transform:translateY(-14px) rotate(-8deg)}to{transform:translateY(16px) rotate(10deg)}}
+
+.topwrap{position:sticky;top:0;z-index:50}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 16px;
+  background:linear-gradient(100deg,#FFD35C,#FF9F1C 60%,#F0821E);
+  border-bottom:4px solid var(--crust-d);box-shadow:0 6px 20px rgba(160,90,10,.24)}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.brand>svg{width:40px;height:40px;flex:none;filter:drop-shadow(0 2px 2px rgba(120,60,0,.3))}
+.brand h1{font-size:1.4rem;font-weight:800;color:#5B3000;white-space:nowrap;text-shadow:0 1px 0 #FFE9A8;line-height:1.15}
+.brand small{display:block;font-size:.68rem;font-weight:700;color:#8A5200}
+.top-actions{display:flex;align-items:center;gap:8px}
+.star-pill{display:flex;align-items:center;gap:6px;background:var(--surface);border:3px solid var(--crust-d);
+  border-radius:999px;padding:3px 14px;font-weight:800;font-size:1.05rem;box-shadow:0 3px 0 var(--crust-d)}
+.star-pill.bump{animation:bump .5s}
+@keyframes bump{30%{transform:scale(1.25) rotate(-5deg)}60%{transform:scale(.95)}}
+.icon-btn{display:flex;flex-direction:column;align-items:center;background:var(--surface);border:3px solid var(--crust-d);
+  border-radius:15px;padding:3px 11px;cursor:pointer;font-family:inherit;box-shadow:0 3px 0 var(--crust-d);transition:transform .12s}
+.icon-btn:active{transform:translateY(3px);box-shadow:none}
+.icon-btn span{font-size:1.2rem;line-height:1.15}
+.icon-btn small{font-size:.64rem;font-weight:800;color:var(--ink2)}
+.icon-btn.off{background:var(--tomato-l);border-color:var(--tomato-d);box-shadow:0 3px 0 var(--tomato-d)}
+.icon-btn.off small{color:var(--tomato-d)}
+.journey{display:flex;gap:6px;padding:7px 12px 9px;overflow-x:auto;background:rgba(255,253,248,.93);
+  backdrop-filter:blur(7px);border-bottom:3px solid var(--line)}
+.j-node{flex:1 0 72px;display:flex;flex-direction:column;align-items:center;gap:2px;background:none;border:none;
+  cursor:pointer;font-family:inherit;padding:3px 2px;border-radius:14px;position:relative;transition:transform .15s}
+.j-ico{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:1.3rem;
+  background:var(--cream2);border:3px solid var(--line);transition:.2s;position:relative}
+.j-node small{font-size:.72rem;font-weight:800;color:var(--ink2);white-space:nowrap}
+.j-num{position:absolute;bottom:-5px;right:-5px;width:20px;height:20px;border-radius:50%;background:var(--crust);
+  color:#fff;font-size:.7rem;font-weight:800;display:grid;place-items:center;border:2px solid var(--surface)}
+.j-node:not(.locked):hover{transform:translateY(-3px)}
+.j-node.current .j-ico{background:#fff;border-color:var(--crust);box-shadow:0 0 0 4px var(--cheese-l);animation:bob 1.6s ease-in-out infinite}
+.j-node.current small{color:var(--crust-d)}
+.j-node.done .j-ico{background:var(--basil-l);border-color:var(--basil)}
+.j-node.done .j-num{background:var(--basil)}
+.j-node.locked{opacity:.5;cursor:not-allowed}
+.j-node.locked .j-ico{filter:grayscale(.9)}
+.j-node.locked::after{content:"🔒";position:absolute;top:-2px;left:10px;font-size:.72rem}
+.j-node.wiggle{animation:wiggle .4s}
+@keyframes wiggle{25%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}75%{transform:rotate(-3deg)}}
+@keyframes bob{50%{transform:translateY(-5px)}}
+
+main{position:relative;z-index:1;max-width:1020px;margin:0 auto;padding:20px 14px calc(var(--reader-h) + 34px)}
+.screen{display:none}
+.screen.active{display:block;animation:fadeUp .45s both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.card{background:var(--surface);border:3px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow);padding:20px;position:relative;transition:border-color .25s,box-shadow .25s,background .25s}
+.card.state-good{border-color:var(--basil);background:linear-gradient(180deg,var(--basil-l),var(--surface) 65%);box-shadow:0 0 0 6px rgba(47,191,113,.16),var(--shadow)}
+.card.state-bad{border-color:var(--tomato);background:linear-gradient(180deg,var(--tomato-l),var(--surface) 65%);box-shadow:0 0 0 6px rgba(255,90,78,.16),var(--shadow)}
+.card.shake{animation:shake .45s}
+@keyframes shake{20%{transform:translateX(-9px)}40%{transform:translateX(9px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+.stage-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.stage-head h2{font-size:1.6rem;font-weight:800;display:flex;align-items:center;gap:9px}
+.stage-head h2 em{font-style:normal;color:var(--crust-d)}
+.stage-num{width:36px;height:36px;border-radius:50%;background:linear-gradient(180deg,var(--tomato),var(--tomato-d));
+  color:#fff;display:grid;place-items:center;font-size:1.1rem;box-shadow:0 4px 0 #A32519;flex:none}
+
+.btn{font-family:inherit;font-weight:800;font-size:1.02rem;color:#fff;border:none;cursor:pointer;border-radius:999px;
+  padding:12px 24px;transition:transform .12s,filter .15s,box-shadow .12s;display:inline-flex;align-items:center;gap:8px;justify-content:center;line-height:1.3}
+.btn:hover:not(:disabled){filter:brightness(1.07)}
+.btn:active:not(:disabled){transform:translateY(4px)}
+.btn.primary{background:linear-gradient(180deg,#FF6B5E,#E8402F);box-shadow:0 5px 0 #B32E22}
+.btn.primary:active{box-shadow:0 1px 0 #B32E22}
+.btn.success{background:linear-gradient(180deg,#34C77B,#1F9D5B);box-shadow:0 5px 0 #157A44}
+.btn.success:active{box-shadow:0 1px 0 #157A44}
+.btn.berry{background:linear-gradient(180deg,#5B92FF,#3E7BFA);box-shadow:0 5px 0 var(--berry-d)}
+.btn.berry:active{box-shadow:0 1px 0 var(--berry-d)}
+.btn.grape{background:linear-gradient(180deg,#B07BF0,#9B5DE5);box-shadow:0 5px 0 var(--grape-d)}
+.btn.grape:active{box-shadow:0 1px 0 var(--grape-d)}
+.btn.cheese{background:linear-gradient(180deg,#FFD35C,#FFB020);color:#5B3000;box-shadow:0 5px 0 var(--warn-d)}
+.btn.cheese:active{box-shadow:0 1px 0 var(--warn-d)}
+.btn.ghost{background:var(--surface);color:var(--ink);border:3px solid var(--line);box-shadow:0 4px 0 var(--line)}
+.btn.ghost:active{box-shadow:0 1px 0 var(--line)}
+.btn.sm{font-size:.92rem;padding:9px 15px}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.btn:focus-visible,.j-node:focus-visible,.opt:focus-visible,.mini-speak:focus-visible,.icon-btn:focus-visible,
+.chip:focus-visible,.reader-tools button:focus-visible{outline:3px solid var(--berry);outline-offset:3px}
+
+.welcome{text-align:center;padding:8px 0}
+.mascot-wrap{width:180px;margin:0 auto;animation:bob 2.6s ease-in-out infinite;position:relative}
+.mascot-wrap svg{width:100%;height:auto;display:block}
+.float-frac{position:absolute;background:#fff;border:3px solid var(--cheese);border-radius:15px;padding:2px 12px;
+  font-weight:800;font-size:1rem;color:var(--crust-d);box-shadow:0 4px 10px rgba(150,90,20,.18);animation:floaty 5s ease-in-out infinite alternate}
+.ff1{top:4px;right:14%}.ff2{top:74px;left:10%;border-color:var(--candy);color:#D14E85;animation-delay:-2s}
+.ff3{top:140px;right:5%;border-color:var(--berry);color:var(--berry);animation-delay:-3.5s}
+.welcome-title{font-size:2.2rem;font-weight:800;margin-top:6px}
+.welcome-title span{color:var(--tomato-d);text-shadow:0 2px 0 var(--cheese-l)}
+.welcome-sub{max-width:600px;margin:8px auto 14px;font-size:1.12rem;color:var(--ink2)}
+.welcome-sub b{color:var(--crust-d)}
+.welcome-chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:18px}
+.welcome-chips span{background:#fff;border:2px solid var(--line);border-radius:999px;padding:5px 14px;font-weight:700;font-size:.92rem}
+.btn.start{font-size:1.4rem;padding:16px 42px;animation:pulse 1.9s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.06)}}
+.tiny-hint{margin-top:12px;color:var(--ink2);font-size:.88rem;font-weight:600}
+
+.pizza{width:clamp(200px,56vw,310px);margin:0 auto}
+.pizza svg{width:100%;height:auto;display:block;overflow:visible}
+.pizza.interactive .slice{cursor:pointer}
+.pizza.interactive .slice:hover{filter:brightness(1.08)}
+.pizza .slice.on{filter:drop-shadow(0 4px 4px rgba(120,72,20,.28))}
+.pizza-rot{transition:transform .5s cubic-bezier(.34,1.56,.64,1)}
+.tap-tip{text-align:center;font-weight:700;color:var(--ink2);margin-top:4px;animation:bob 2s ease-in-out infinite}
+
+.frac{display:inline-flex;flex-direction:column;align-items:center;line-height:1.05;font-weight:800;min-width:1.5em}
+.frac .num{color:var(--tomato-d)}
+.frac .den{color:var(--berry)}
+.frac .bar{width:100%;height:5px;border-radius:4px;background:var(--ink);margin:3px 0}
+.frac.big{font-size:2.6rem}.frac.mid{font-size:1.6rem}
+.name-chip{display:inline-block;background:linear-gradient(180deg,var(--cheese-l),#FFD98F);border:3px solid var(--cheese);
+  border-radius:999px;padding:3px 24px;font-size:1.9rem;font-weight:800;color:#7A4A00;box-shadow:0 4px 0 #E8B23A}
+.name-row{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.mini-speak{width:44px;height:44px;border-radius:50%;border:3px solid var(--berry);background:var(--berry-l);
+  font-size:1.2rem;cursor:pointer;box-shadow:0 3px 0 var(--berry-d);transition:transform .12s;flex:none}
+.mini-speak:active{transform:translateY(3px);box-shadow:none}
+
+.name-chips{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 11px;margin-bottom:6px}
+.chip{font-family:inherit;flex:none;display:flex;flex-direction:column;align-items:center;cursor:pointer;background:#fff;
+  border:3px solid var(--line);border-radius:15px;padding:5px 14px;transition:.15s;box-shadow:0 3px 0 var(--line)}
+.chip b{font-size:1.02rem;font-weight:800;color:var(--ink)}
+.chip small{font-size:.76rem;font-weight:700;color:var(--ink2)}
+.chip:hover:not(:disabled){transform:translateY(-2px);border-color:var(--cheese)}
+.chip.current{background:linear-gradient(180deg,var(--cheese-l),#FFD98F);border-color:var(--crust);box-shadow:0 3px 0 var(--crust)}
+.chip.current b{color:#7A4A00}
+.chip:disabled{opacity:.45;cursor:not-allowed}
+.learn-card{display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:center}
+.learn-info{display:flex;flex-direction:column;gap:12px}
+.frac-lesson{display:flex;align-items:center;gap:18px;flex-wrap:wrap;background:var(--cream);border:2px dashed var(--cheese);border-radius:var(--r-md);padding:11px 15px}
+.callouts{display:flex;flex-direction:column;gap:5px;font-size:.94rem;font-weight:700}
+.callout{display:flex;align-items:center;gap:8px}
+.callout i{width:13px;height:13px;border-radius:50%;flex:none}
+.callout.up i{background:var(--tomato-d)}.callout.down i{background:var(--berry)}
+.callout.up b{color:var(--tomato-d)}.callout.down b{color:var(--berry)}
+.learn-sentence{font-size:1.1rem;font-weight:700;background:var(--berry-l);border-radius:var(--r-md);padding:10px 15px;border:2px solid #C7DAFF}
+.learn-formal{font-size:.92rem;font-weight:700;color:var(--grape-d);background:#F3EBFF;border:2px dashed var(--grape);border-radius:12px;padding:5px 14px;align-self:flex-start}
+.stage-nav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:16px;flex-wrap:wrap}
+.stage-nav.center{justify-content:center}
+.counter{font-weight:800;color:var(--ink2);background:#fff;border:2px solid var(--line);border-radius:999px;padding:3px 15px}
+
+.controls-card{display:flex;flex-direction:column;gap:11px;margin-bottom:16px;padding:15px 18px}
+.ctrl-row{display:flex;align-items:center;gap:11px;flex-wrap:wrap}
+.ctrl-label{font-weight:800;flex:none;color:var(--crust-d)}
+.chips{display:flex;gap:7px;flex-wrap:wrap}
+input[type=range]{-webkit-appearance:none;appearance:none;height:26px;background:transparent;flex:1;min-width:130px;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:12px;border-radius:9px;background:linear-gradient(90deg,var(--cheese-l),var(--crust));border:2px solid var(--crust-d)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,var(--tomato));border:3px solid var(--tomato-d);margin-top:-9px;box-shadow:0 2px 5px rgba(120,50,10,.3)}
+input[type=range]::-moz-range-track{height:12px;border-radius:9px;background:linear-gradient(90deg,var(--cheese-l),var(--crust));border:2px solid var(--crust-d)}
+input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,var(--tomato));border:3px solid var(--tomato-d)}
+.range-val{font-weight:800;background:var(--cheese-l);border:2px solid var(--cheese);border-radius:999px;padding:1px 13px;min-width:52px;text-align:center}
+.play-grid{display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:start}
+.play-actions{display:flex;gap:7px;flex-wrap:wrap;justify-content:center;margin-top:11px}
+.fraction-panel{display:flex;flex-direction:column;align-items:center;gap:11px;text-align:center;padding:22px}
+.panel-title{font-weight:800;color:var(--ink2)}
+.meaning{font-weight:700;background:var(--cream);border-radius:12px;padding:6px 14px;border:2px dashed var(--cheese)}
+
+.write-grid{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:start}
+.trace-card{width:clamp(250px,30vw,300px);display:flex;flex-direction:column;align-items:center;gap:11px;text-align:center;overflow:hidden}
+.trace-card.ready{border-color:var(--basil);box-shadow:0 0 0 5px rgba(47,191,113,.14),var(--shadow)}
+.trace-lock{position:absolute;inset:0;z-index:3;background:rgba(255,253,248,.94);backdrop-filter:blur(2px);
+  display:grid;place-items:center;padding:20px;font-weight:800;color:var(--ink2);border-radius:inherit;text-align:center}
+.trace-lock.hidden{display:none}
+.trace-lock span{display:block;font-size:2rem;margin-bottom:6px}
+.hw-stack{display:flex;flex-direction:column;align-items:center;gap:7px}
+.hw-box{position:relative;width:clamp(118px,26vw,146px);aspect-ratio:1;background:
+  radial-gradient(circle at 1px 1px, rgba(139,106,70,.2) 1.4px, transparent 1.5px) 0 0/22px 22px,
+  linear-gradient(180deg,#fff,var(--surface2));
+  border:4px dashed var(--line);border-radius:20px;overflow:hidden;user-select:none;-webkit-user-select:none}
+.trace-card.ready .hw-box{border-style:solid;border-color:var(--cheese)}
+.hw-box canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:crosshair}
+.hw-tag{position:absolute;top:5px;right:9px;font-size:.72rem;font-weight:800;color:var(--ink2);pointer-events:none;
+  background:rgba(255,255,255,.85);border-radius:8px;padding:0 7px}
+.hw-mark{position:absolute;bottom:4px;left:7px;font-size:1.05rem;pointer-events:none}
+.hw-bar{width:clamp(118px,26vw,146px);height:8px;border-radius:6px;background:var(--ink);box-shadow:0 2px 0 rgba(0,0,0,.12)}
+.trace-prog{font-size:.9rem;font-weight:800;color:var(--ink2);background:var(--cream);border:2px dashed var(--cheese);border-radius:999px;padding:3px 15px}
+.trace-prog b{color:var(--basil-d)}
+.hw-tools{display:flex;gap:7px;flex-wrap:wrap;justify-content:center}
+
+.q-meta{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:11px;flex-wrap:wrap}
+.qdots{display:flex;gap:7px}
+.qdots i{width:15px;height:15px;border-radius:50%;background:var(--cream2);border:2px solid var(--line);transition:.2s}
+.qdots i.done{background:var(--basil);border-color:var(--basil-d)}
+.qdots i.now{background:var(--cheese);border-color:var(--crust);transform:scale(1.25);animation:bob 1.4s infinite}
+.qcard{display:flex;flex-direction:column;gap:16px;align-items:center;text-align:center}
+.qprompt{font-size:1.35rem;font-weight:800;max-width:660px}
+.qprompt .hl{color:var(--tomato-d);background:var(--cheese-l);border-radius:10px;padding:0 10px}
+.qprompt.pulse{animation:pulse .6s}
+.qvisual{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap}
+.qvisual .pizza{width:clamp(160px,42vw,230px)}
+.qvisual .vs{font-size:1.9rem}
+.qoptions{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.opt{font-family:inherit;cursor:pointer;background:#fff;border:3px solid var(--line);border-radius:20px;padding:12px 17px;
+  display:flex;flex-direction:column;align-items:center;gap:5px;transition:.15s;box-shadow:0 5px 0 var(--line);position:relative}
+.opt:hover:not(:disabled){transform:translateY(-4px);border-color:var(--crust);box-shadow:0 8px 0 var(--line)}
+.opt:active:not(:disabled){transform:translateY(2px);box-shadow:0 2px 0 var(--line)}
+.opt .frac{font-size:1.85rem}
+.opt-name{font-weight:800;color:var(--ink2);font-size:.92rem}
+.opt.correct{background:var(--basil-l);border-color:var(--basil);box-shadow:0 5px 0 var(--basil-d);animation:pop .45s}
+.opt.correct .opt-name{color:var(--basil-d)}
+.opt.correct::after{content:"✓";position:absolute;top:-12px;left:-10px;width:30px;height:30px;border-radius:50%;
+  background:var(--basil);color:#fff;font-weight:800;display:grid;place-items:center;border:3px solid #fff}
+.opt.dead{background:var(--tomato-l);border-color:#F2B8B2;opacity:.65;box-shadow:0 3px 0 #F2B8B2}
+.opt.dead::after{content:"✗";position:absolute;top:-12px;left:-10px;width:30px;height:30px;border-radius:50%;
+  background:var(--tomato);color:#fff;font-weight:800;display:grid;place-items:center;border:3px solid #fff}
+.opt:disabled{cursor:default}
+@keyframes pop{40%{transform:scale(1.12)}}
+.tf-opt{font-size:1.65rem;font-weight:800;min-width:148px;min-height:94px;color:#fff;justify-content:center}
+.tf-opt.yes{background:linear-gradient(180deg,#34C77B,#1F9D5B);border-color:#157A44;box-shadow:0 6px 0 #157A44}
+.tf-opt.no{background:linear-gradient(180deg,#FF6B5E,#D63A2F);border-color:#B32E22;box-shadow:0 6px 0 #B32E22}
+.tf-opt.correct{background:linear-gradient(180deg,#34C77B,#1F9D5B)!important;border-color:#157A44!important}
+.tf-opt.dead{filter:grayscale(.45)}
+.pic-opt .pizza{width:clamp(112px,28vw,150px);margin:0}
+.big-replay{font-size:1.25rem;padding:15px 32px}
+.plate{display:flex;flex-direction:column;align-items:center;gap:4px;background:var(--cream);border:2px solid var(--line);border-radius:20px;padding:9px}
+.plate .pizza{width:clamp(100px,26vw,140px);margin:0}
+.math-sign{font-size:2.1rem;font-weight:800;color:var(--crust-d)}
+.result-slot{width:clamp(132px,30vw,180px);min-height:160px;border:4px dashed var(--cheese);border-radius:20px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:#fff;font-size:2.8rem;
+  font-weight:800;color:var(--crust);padding:7px}
+.result-slot.filled{border-style:solid;border-color:var(--basil);background:var(--basil-l);animation:pop .5s}
+.result-slot .pizza{width:clamp(94px,24vw,124px);margin:0}
+.result-slot .slice{animation:sliceIn .5s both}
+@keyframes sliceIn{from{opacity:0;transform:scale(.5)}to{opacity:1}}
+.qfeedback{width:100%;max-width:680px;border-radius:var(--r-md);padding:11px 17px;font-weight:800;font-size:1.06rem;
+  display:flex;align-items:center;gap:11px;flex-wrap:wrap;justify-content:center;animation:fadeUp .3s both;margin-top:14px}
+.qfeedback.happy{background:var(--basil-l);border:3px solid var(--basil);color:#12693C}
+.qfeedback.try{background:var(--tomato-l);border:3px solid var(--tomato);color:#A32519}
+.stamp{position:absolute;top:8px;left:14px;font-size:1.9rem;font-weight:800;padding:4px 20px;border-radius:16px;
+  border:5px solid currentColor;transform:rotate(-13deg) scale(.4);opacity:0;pointer-events:none;z-index:5}
+.stamp.show{animation:stampIn 1.7s ease-out forwards}
+.stamp.good{color:var(--basil-d);background:rgba(228,248,236,.9)}
+.stamp.bad{color:var(--tomato-d);background:rgba(255,231,228,.9)}
+@keyframes stampIn{0%{opacity:0;transform:rotate(-13deg) scale(.4)}18%{opacity:1;transform:rotate(-13deg) scale(1.15)}
+  30%{transform:rotate(-13deg) scale(1)}80%{opacity:1}100%{opacity:0;transform:rotate(-13deg) scale(1)}}
+
+.reader{position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;align-items:center;gap:11px;
+  padding:9px 14px calc(9px + env(safe-area-inset-bottom));
+  background:linear-gradient(180deg,rgba(255,253,248,.97),rgba(255,240,220,.99));
+  border-top:4px solid var(--crust);box-shadow:0 -8px 24px rgba(120,70,20,.16);backdrop-filter:blur(8px)}
+.reader-face{width:56px;height:56px;flex:none}
+.reader-face svg{width:100%;height:100%;display:block}
+.reader.talking .mouth{animation:talk .26s ease-in-out infinite alternate;transform-origin:100px 124px}
+@keyframes talk{from{transform:scaleY(.55)}to{transform:scaleY(1.25)}}
+.reader-body{flex:1;min-width:0}
+.reader-text{font-size:1.06rem;font-weight:700;line-height:1.45;max-height:4.3em;overflow-y:auto;padding:2px 4px;color:var(--ink2)}
+.reader-text span{transition:color .15s,background .15s;border-radius:6px;padding:0 2px}
+.reader-text span.read{color:var(--ink)}
+.reader-text span.now{color:#fff;background:linear-gradient(180deg,var(--tomato),var(--tomato-d));box-shadow:0 2px 6px rgba(210,47,34,.35)}
+.reader-bar{height:6px;border-radius:5px;background:var(--cream2);margin-top:4px;overflow:hidden;border:1px solid var(--line)}
+.reader-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cheese),var(--tomato));transition:width .12s linear}
+.reader-tools{display:flex;gap:6px;flex:none}
+.reader-tools button{font-family:inherit;width:46px;height:46px;border-radius:14px;border:3px solid var(--crust-d);
+  background:#fff;cursor:pointer;font-size:1.15rem;box-shadow:0 3px 0 var(--crust-d);transition:transform .12s;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+.reader-tools button small{font-size:.52rem;font-weight:800;color:var(--ink2)}
+.reader-tools button:active{transform:translateY(3px);box-shadow:none}
+.voice-note{position:absolute;top:-24px;right:14px;font-size:.7rem;font-weight:800;background:var(--warn-l);
+  border:2px solid var(--warn);color:#8A5A00;border-radius:999px;padding:1px 10px}
+.voice-note.hidden{display:none}
+
+.overlay{position:fixed;inset:0;z-index:80;background:rgba(66,38,15,.55);backdrop-filter:blur(4px);display:grid;place-items:center;padding:16px}
+.overlay.hidden{display:none}
+.overlay-card{background:var(--surface);border:4px solid var(--cheese);border-radius:30px;box-shadow:0 20px 60px rgba(60,30,0,.4);
+  max-width:430px;width:100%;padding:26px 22px;text-align:center;display:flex;flex-direction:column;gap:11px;align-items:center;animation:pop .45s both}
+.ov-emoji{font-size:3.2rem;animation:bob 1.6s infinite}
+.overlay-card h3{font-size:1.45rem;font-weight:800}
+.ov-stars{display:flex;gap:6px;font-size:1.9rem;justify-content:center;flex-wrap:wrap}
+.ov-stars span{animation:pop .5s both}
+.ov-stars span.empty{filter:grayscale(1);opacity:.35}
+.overlay-card p{color:var(--ink2);font-weight:700;font-size:.95rem}
+
+.finale{text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px}
+.trophy{font-size:4rem;animation:bob 1.8s ease-in-out infinite}
+.finale h2{font-size:1.9rem;font-weight:800;color:var(--tomato-d)}
+.certificate{max-width:470px;width:100%;border:4px dashed var(--cheese);display:flex;flex-direction:column;align-items:center;gap:7px}
+.certificate::before{content:"";position:absolute;inset:8px;border:2px solid var(--cheese-l);border-radius:18px;pointer-events:none}
+.certificate .mascot-sm{width:112px}
+.certificate .mascot-sm svg{width:100%;height:auto}
+.certificate h3{font-size:1.4rem;color:var(--crust-d)}
+.cert-stars{font-size:1.5rem;font-weight:800;background:var(--cheese-l);border-radius:999px;padding:3px 22px;border:2px solid var(--cheese)}
+.cert-date{color:var(--ink2);font-size:.88rem;font-weight:700}
+.finale-actions{display:flex;gap:9px;flex-wrap:wrap;justify-content:center}
+#fx{position:fixed;inset:0;z-index:90;pointer-events:none}
+.fly-star{position:fixed;z-index:95;font-size:1.8rem;pointer-events:none;transition:transform .8s cubic-bezier(.45,-.2,.55,1),opacity .8s}
+
+@media (max-width:860px){
+  .learn-card,.play-grid,.write-grid{grid-template-columns:1fr}
+  .trace-card{width:100%;max-width:340px;margin:0 auto}
+}
+@media (max-width:600px){
+  body{font-size:16.5px}
+  :root{--reader-h:132px}
+  .brand h1{font-size:1.1rem}.brand small{display:none}.brand>svg{width:32px;height:32px}
+  .icon-btn{padding:3px 8px}.icon-btn small{font-size:.56rem}
+  .welcome-title{font-size:1.65rem}
+  .stage-head h2{font-size:1.25rem}
+  .qprompt{font-size:1.12rem}
+  .frac.big{font-size:2.1rem}.name-chip{font-size:1.5rem}
+  .tf-opt{min-width:126px;font-size:1.35rem}
+  .float-frac{display:none}
+  .reader-face{width:44px;height:44px}
+  .reader-text{font-size:.94rem;max-height:3.2em}
+  .reader-tools button{width:40px;height:40px;font-size:1rem}
+  .stamp{font-size:1.4rem;top:4px;left:8px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media print{
+  .topwrap,.bg,.reader,#fx,.overlay,.finale-actions,.trophy,.finale h2{display:none!important}
+  body{background:#fff}
+  main{padding:0;max-width:none}
+  .screen{display:none!important}
+  #scr-finale{display:block!important}
+  .certificate{box-shadow:none;border-color:var(--crust);margin:40px auto}
+  @page{margin:1.5cm}
+}
+</style>
+</head>
+<body>
+
+<div class="bg" aria-hidden="true">
+  <div class="bg-mesh"></div><div class="bg-gingham"></div><div class="bg-grain"></div>
+  <div class="bg-floats"><span>🍕</span><span>⭐</span><span>🍉</span><span>🍊</span><span>🧀</span><span>✏️</span></div>
+</div>
+
+<div class="topwrap">
+  <header class="topbar">
+    <div class="brand">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 37 L5 11 A23 23 0 0 1 35 11 Z" fill="#FFC53D" stroke="#B85E10" stroke-width="2.5" stroke-linejoin="round"/><path d="M5 11 A23 23 0 0 1 35 11" stroke="#E8862E" stroke-width="6.5" fill="none" stroke-linecap="round"/><circle cx="16" cy="17" r="3.2" fill="#E8402F"/><circle cx="26" cy="21" r="3" fill="#E8402F"/><circle cx="19" cy="28" r="2.6" fill="#2FBF71"/></svg>
+      <div><h1>بيتزا الكسور</h1><small>اسمع • اتعلّم • العب</small></div>
+    </div>
+    <div class="top-actions">
+      <div class="star-pill" id="starPill" title="نجومك">⭐ <b id="starCount">٠</b></div>
+      <button id="soundBtn" class="icon-btn" aria-pressed="true" aria-label="فتح وقفل الصوت"><span id="soundIcon">🔊</span><small id="soundLbl">الصوت</small></button>
+      <button id="restartBtn" class="icon-btn" aria-label="ابدأ من الأول"><span>🔁</span><small>من الأول</small></button>
+    </div>
+  </header>
+  <nav class="journey" id="journey" aria-label="مراحل الرحلة"></nav>
+</div>
+
+<main id="app">
+
+  <section class="screen active" id="scr-welcome">
+    <div class="welcome">
+      <span class="float-frac ff1">١/٢</span><span class="float-frac ff2">١/٣</span><span class="float-frac ff3">١/٤</span>
+      <div class="mascot-wrap" id="welcomeMascot" aria-hidden="true"></div>
+      <h2 class="welcome-title">أهلاً بيك في <span>بيتزا الكسور!</span></h2>
+      <p class="welcome-sub">هنقسّم أكلات لذيذة ونتعلّم <b>النص والربع والثلث</b> لحد <b>العُشر</b>… خطوة خطوة باللعب والصوت والنجوم، وهتتدرّب تكتب الأرقام العربية <b>بصباعك</b> كمان! ✍️</p>
+      <div class="welcome-chips"><span>🔊 كل حاجة بتتقري لك</span><span>✍️ تدريب كتابة بصباعك</span><span>🍕 قسّم بنفسك</span><span>⭐ اجمع نجوم</span></div>
+      <div><button class="btn primary start" id="startBtn">يلا نبدأ! 🚀</button></div>
+      <div style="margin-top:12px"><button class="btn ghost" id="welcomeRead">🔊 اسمع الكلام</button></div>
+      <p class="tiny-hint">💡 زرار 🔊 اللي فوق بيقفل ويفتح كل الأصوات — وتحت خالص في شريط القراءة اللي بيوريك الكلام كلمة كلمة</p>
+    </div>
+  </section>
+
+  <section class="screen" id="scr-learn">
+    <div class="stage-head"><h2><span class="stage-num">١</span> 📖 اتعلّم <em>الأسماء</em></h2><button class="btn cheese" id="learnRead">🔊 اسمع</button></div>
+    <div class="name-chips" id="nameChips"></div>
+    <div class="card learn-card">
+      <div><div class="pizza interactive" id="learnPizza"></div><p class="tap-tip">👆 دوس على أي حتة!</p></div>
+      <div class="learn-info">
+        <div class="name-row"><span class="name-chip" id="learnName"></span>
+          <button class="mini-speak" id="learnNameSpeak" aria-label="اسمع الاسم">🔊</button>
+          <button class="btn grape sm" id="learnRepeat">🗣️ قول ورايا</button></div>
+        <div class="frac-lesson"><div id="learnFrac"></div>
+          <div class="callouts">
+            <p class="callout up"><i></i><span><b>فوق:</b> عدد الحتت اللي أخدناها</span></p>
+            <p class="callout down"><i></i><span><b>تحت:</b> الأكلة كلها اتقسمت كام حتة</span></p>
+          </div></div>
+        <p class="learn-sentence" id="learnSentence"></p>
+        <p class="learn-formal" id="learnFormal"></p>
+      </div>
+    </div>
+    <div class="stage-nav">
+      <button class="btn ghost" id="learnPrev">⏮ السابق</button>
+      <span class="counter" id="learnCounter"></span>
+      <button class="btn primary" id="learnNext">التالي ⏭</button>
+    </div>
+  </section>
+
+  <section class="screen" id="scr-play">
+    <div class="stage-head"><h2>🍕 ملعب <em>الكسور</em></h2><button class="btn cheese" id="playRead">🔊 اسمع</button></div>
+    <div class="card controls-card">
+      <div class="ctrl-row"><span class="ctrl-label">🍽️ الأكلة:</span><div class="chips" id="foodChips"></div></div>
+      <div class="ctrl-row"><span class="ctrl-label">🔪 عدد الحتت:</span><div class="chips" id="denChips"></div></div>
+      <div class="ctrl-row"><span class="ctrl-label">🎚️ زوّد وقلّل:</span><input type="range" id="denRange" min="2" max="10" step="1" value="4" aria-label="عدد الحتت"><span class="range-val" id="denVal">٤</span></div>
+      <div class="ctrl-row"><span class="ctrl-label">🔄 لفّ الطبق:</span><input type="range" id="rotRange" min="0" max="360" step="5" value="0" aria-label="لف الطبق"><span class="range-val" id="rotVal">٠°</span></div>
+      <div class="ctrl-row"><span class="ctrl-label">⚡ خد بسرعة:</span><div class="chips" id="quickTakes"></div></div>
+    </div>
+    <div class="play-grid">
+      <div>
+        <div class="pizza-rot" id="playRot"><div class="pizza interactive" id="playPizza"></div></div>
+        <div class="play-actions">
+          <button class="btn cheese sm" id="takeAll">😋 خد كلها</button>
+          <button class="btn ghost sm" id="clearAll">↩️ رجّع كلها</button>
+          <button class="btn berry sm" id="spinBtn">🔄 لفّ</button>
+          <button class="btn grape sm" id="surprise">🎲 فاجئني</button>
+        </div>
+      </div>
+      <div class="card fraction-panel">
+        <p class="panel-title">الكسر بتاعك دلوقتي:</p>
+        <div id="playFrac"></div>
+        <div class="name-row"><span class="name-chip" id="playName"></span><button class="mini-speak" id="playSpeak" aria-label="اسمع الكسر">🔊</button></div>
+        <p class="meaning" id="playMeaning"></p>
+      </div>
+    </div>
+    <div class="stage-nav center"><button class="btn primary" id="playNext">جاهز للأسئلة؟ يلا! ✏️</button></div>
+  </section>
+
+  <section class="screen" id="scr-write">
+    <div class="stage-head"><h2><span class="stage-num">٢</span> ✍️ شوف <em>واكتب</em></h2><button class="btn cheese" id="writeRead">🔊 اسمع</button></div>
+    <div class="q-meta"><div class="qdots" id="writeDots"></div><span class="counter" id="writeCount"></span></div>
+    <div class="write-grid">
+      <div class="card qcard" id="writeQuizCard">
+        <p class="qprompt" id="writePrompt"></p>
+        <div class="qvisual"><div class="pizza" id="writePizza"></div></div>
+        <div class="qoptions" id="writeOptions"></div>
+        <div class="stamp" id="writeStamp"></div>
+      </div>
+      <div class="card trace-card" id="traceCard">
+        <p class="panel-title">✍️ اتدرّب تكتبها بصباعك</p>
+        <div class="hw-stack">
+          <div class="hw-box" id="padNum"><canvas aria-label="تدريب كتابة الرقم اللي فوق"></canvas><span class="hw-tag">اللي فوق</span><span class="hw-mark"></span></div>
+          <div class="hw-bar"></div>
+          <div class="hw-box" id="padDen"><canvas aria-label="تدريب كتابة الرقم اللي تحت"></canvas><span class="hw-tag">اللي تحت</span><span class="hw-mark"></span></div>
+        </div>
+        <p class="trace-prog" id="traceProg"></p>
+        <div class="hw-tools">
+          <button class="btn ghost sm" id="hwClear">🧽 امسح</button>
+          <button class="btn success sm" id="hwDone" disabled>خلّصت! ⏭</button>
+        </div>
+        <div class="trace-lock" id="traceLock"><div><span>🔒</span>جاوب على السؤال الأول،<br>وبعدين اتدرّب تكتب الكسر بإيدك!</div></div>
+      </div>
+    </div>
+    <div class="qfeedback" id="writeFb" hidden aria-live="polite"><span id="writeFbText"></span><button class="btn success sm" id="writeNext" hidden>التالي ⏭</button></div>
+  </section>
+
+  <section class="screen" id="scr-quiz">
+    <div class="stage-head"><h2 id="quizTitle"></h2><button class="btn cheese" id="quizRead">🔊 اسمع السؤال</button></div>
+    <div class="q-meta"><div class="qdots" id="quizDots"></div><span class="counter" id="quizCount"></span></div>
+    <div class="card qcard" id="quizCard">
+      <p class="qprompt" id="quizPrompt"></p>
+      <div class="qvisual" id="quizVisual"></div>
+      <div class="qoptions" id="quizOptions"></div>
+      <div class="stamp" id="quizStamp"></div>
+    </div>
+    <div class="qfeedback" id="quizFb" hidden aria-live="polite"><span id="fbText"></span><button class="btn success sm" id="fbNext">التالي ⏭</button></div>
+  </section>
+
+  <section class="screen" id="scr-finale">
+    <div class="finale">
+      <div class="trophy">🏆</div>
+      <h2>مبروووك يا بطل الكسور! 🎉</h2>
+      <div class="card certificate" id="certificate">
+        <div class="mascot-sm" id="finaleMascot" aria-hidden="true"></div>
+        <h3>شهادة بطل الكسور</h3>
+        <p>عرف النص والربع والثلث لحد العُشر، واتدرّب يكتب الأرقام العربية بإيده، وجمع الكسور كمان!</p>
+        <div class="cert-stars">⭐ <b id="finalStars">٠</b> نجمة</div>
+        <p class="cert-date" id="certDate"></p>
+      </div>
+      <div class="finale-actions">
+        <button class="btn primary" id="replayAll">🔁 العب من الأول</button>
+        <button class="btn cheese" id="backToPlay">🍕 ارجع للملعب</button>
+        <button class="btn berry" id="printCert">🖨️ اطبع الشهادة</button>
+        <button class="btn grape" id="downloadCert">🖼️ نزّل صورة</button>
+        <button class="btn ghost" id="finaleRead">🔊 اسمع</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="reader" id="reader">
+  <span class="voice-note hidden" id="voiceNote"></span>
+  <div class="reader-face" id="readerFace" aria-hidden="true"></div>
+  <div class="reader-body">
+    <div class="reader-text" id="readerText" aria-live="polite"></div>
+    <div class="reader-bar"><i id="readerProg"></i></div>
+  </div>
+  <div class="reader-tools">
+    <button id="rRepeat" aria-label="اسمع تاني">🔁<small>تاني</small></button>
+    <button id="rSkip" aria-label="وقّف القراءة">⏭<small>وقّف</small></button>
+    <button id="rRate" aria-label="سرعة الصوت"><span id="rateIcon">🙂</span><small id="rateLbl">عادي</small></button>
+  </div>
+</div>
+
+<div class="overlay hidden" id="overlay" role="dialog" aria-modal="true" aria-labelledby="ovTitle">
+  <div class="overlay-card">
+    <div class="ov-emoji">🎉</div><h3 id="ovTitle"></h3><div class="ov-stars" id="ovStars"></div><p id="ovNote"></p>
+    <button class="btn primary" id="ovNext"></button>
+    <button class="btn ghost" id="ovReplay">🔁 ألعب المرحلة تاني</button>
+  </div>
+</div>
+
+<div class="overlay hidden" id="confirmBox" role="dialog" aria-modal="true">
+  <div class="overlay-card">
+    <div class="ov-emoji">🤔</div><h3>نبدأ من الأول؟</h3><p>النجوم هتترجع صفر وهنرجع لصفحة البداية.</p>
+    <button class="btn primary" id="cfYes">أيوه، من الأول 🔁</button>
+    <button class="btn ghost" id="cfNo">لأ، نكمّل 👍</button>
+  </div>
+</div>
+
+<canvas id="fx" aria-hidden="true"></canvas>
+<noscript><p style="text-align:center;padding:20px;font-weight:800">لازم تفعّل JavaScript عشان تلعب 🍕</p></noscript>
+
+<script>
+"use strict";
+/* ================= helpers ================= */
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const AR="٠١٢٣٤٥٦٧٨٩";
+const ar=n=>String(n).replace(/\d/g,d=>AR[+d]);
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const setOf=n=>new Set(Array.from({length:n},(_,i)=>i));
+const srand=i=>{const x=Math.sin(i*127.1+311.7)*43758.5453;return (x-Math.floor(x))*2-1;};
+const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const FONT='"Baloo Bhaijaan 2","Segoe UI",Tahoma,sans-serif';
+let TIMERS=[];
+const later=(fn,ms)=>{const id=setTimeout(fn,ms);TIMERS.push(id);return id;};
+const clearTimers=()=>{TIMERS.forEach(clearTimeout);TIMERS=[];};
+
+/* ================= words ================= */
+const NAME={2:"نُص",3:"ثُلث",4:"رُبع",5:"خُمس",6:"سُدس",7:"سُبع",8:"ثُمن",9:"تُسع",10:"عُشر"};
+const NAME_SP={2:"نص",3:"ثلث",4:"ربع",5:"خمس",6:"سدس",7:"سبع",8:"تمن",9:"تسع",10:"عشر"};
+const FORMAL={2:"نِصف",3:"ثُلث",4:"رُبع",5:"خُمس",6:"سُدس",7:"سُبع",8:"ثُمن",9:"تُسع",10:"عُشر"};
+const DUAL={3:"ثُلثين",4:"رُبعين",5:"خُمسين",6:"سُدسين",7:"سُبعين",8:"ثُمنين",9:"تُسعين",10:"عُشرين"};
+const DUAL_SP={3:"ثلثين",4:"ربعين",5:"خمسين",6:"سدسين",7:"سبعين",8:"تمنين",9:"تسعين",10:"عشرين"};
+const DUAL_F={3:"ثُلثان",4:"رُبعان",5:"خُمسان",6:"سُدسان",7:"سُبعان",8:"ثُمنان",9:"تُسعان",10:"عُشران"};
+const PLURAL={2:"أنصاف",3:"أثلاث",4:"أرباع",5:"أخماس",6:"سداس",7:"سباع",8:"أثمان",9:"تساع",10:"أعشار"};
+const NUMW={1:"واحد",2:"اتنين",3:"تلاتة",4:"أربعة",5:"خمسة",6:"ستة",7:"سبعة",8:"تمانية",9:"تسعة"};
+const DENW={2:"اتنين",3:"تلاتة",4:"أربعة",5:"خمسة",6:"ستة",7:"سبعة",8:"تمانية",9:"تسعة",10:"عشرة"};
+const COUNTW=["ولا","واحدة","اتنين","تلاتة","أربعة","خمسة","ستة","سبعة","تمانية","تسعة","عشرة"];
+const NUMSP=["صفر","واحد","اتنين","تلاتة","أربعة","خمسة","ستة","سبعة","تمانية","تسعة","عشرة","حداشر","اتناشر","تلتاشر","أربعتاشر","خمستاشر","ستاشر","سبعتاشر","تمنتاشر","تسعتاشر","عشرين","واحد وعشرين"];
+const numWords=n=>NUMSP[n]||ar(n);
+function countName(n,d,sp){
+  if(n<=0)return "ولا حتة";
+  if(n===1)return sp?NAME_SP[d]:NAME[d];
+  if(n===d)return "واحد كامل";
+  if(n===2)return sp?DUAL_SP[d]:DUAL[d];
+  return NUMW[n]+" "+PLURAL[d];
+}
+const displayName=(n,d)=>n===1?NAME[d]:countName(n,d,false);
+const partsSentence=(d,food)=>d===2?`قسّمنا ${food} حتتين قدّ بعض.`:`قسّمنا ${food} ${ar(d)} حتت قدّ بعض.`;
+const partsSpeech=(d,food)=>d===2?`قسمنا ${food} حتتين قد بعض.`:`قسمنا ${food} ${DENW[d]} حتت قد بعض.`;
+
+/* ================= foods + svg ================= */
+const FOODS={
+  pizza:{label:"البيتزا",ind:"بيتزا",emoji:"🍕",base:"#D9822B",ring:null,fill:["#FFC93C","#FFB020"],pale:"#F1E6D2",r:80},
+  watermelon:{label:"البطيخة",ind:"بطيخة",emoji:"🍉",base:"#2FA05A",ring:"#C9F2D0",fill:["#FF6B81","#FF4F6E"],pale:"#EFE6DA",r:80},
+  orange:{label:"البرتقالة",ind:"برتقالة",emoji:"🍊",base:"#FF9F1C",ring:"#FFE0B2",fill:["#FFB703","#FFA200"],pale:"#F1E8D6",r:80},
+  cake:{label:"الكيكة",ind:"كيكة",emoji:"🍰",base:"#E86A9A",ring:"#FFD9E6",fill:["#FF9FC0","#FF8FB1"],pale:"#F2E7E2",r:80},
+  cookie:{label:"البسكويتة",ind:"بسكويتة",emoji:"🍪",base:"#8C5A28",ring:null,fill:["#D29A5B","#C98A4B"],pale:"#EDE2D0",r:84}
+};
+let UID=0;
+const polar=(cx,cy,r,deg)=>{const a=deg*Math.PI/180;return{x:+(cx+r*Math.cos(a)).toFixed(2),y:+(cy+r*Math.sin(a)).toFixed(2)};};
+function sector(cx,cy,r,a0,a1){const p0=polar(cx,cy,r,a0),p1=polar(cx,cy,r,a1),la=(a1-a0)>180?1:0;
+  return `M${cx} ${cy} L${p0.x} ${p0.y} A${r} ${r} 0 ${la} 1 ${p1.x} ${p1.y} Z`;}
+function decor(food,i,d,R){
+  const step=360/d,mid=-90+(i+.5)*step,hw=step/2,s=Math.min(1,step/45),j=srand(i*7+d);
+  const P=(rf,off)=>polar(110,110,R*rf,mid+off);let out="";
+  if(food==="pizza"){const a=P(.6,j*hw*.25),b=P(.4,-hw*.32),c=P(.78,hw*.22);
+    out=`<circle cx="${a.x}" cy="${a.y}" r="${7*s}" fill="#E8402F" stroke="#C93A30" stroke-width="1.5"/><circle cx="${a.x-2*s}" cy="${a.y-2*s}" r="${2*s}" fill="#FF8A7A" opacity=".8"/><circle cx="${b.x}" cy="${b.y}" r="${3.2*s}" fill="#2FBF71"/><circle cx="${c.x}" cy="${c.y}" r="${2.4*s}" fill="#FFE9A8" opacity=".85"/>`;
+  }else if(food==="watermelon"){const ks=d<=6?[.35,.55,.72]:[.42,.66];
+    out=ks.map((k,t)=>{const p=P(k,srand(i*13+t)*hw*.3);return `<ellipse cx="${p.x}" cy="${p.y}" rx="${2.1*s}" ry="${3.1*s}" fill="#26160C" transform="rotate(${mid+90} ${p.x} ${p.y})"/>`;}).join("");
+  }else if(food==="orange"){const a0=-90+i*step+step*.16,a1=-90+(i+1)*step-step*.16;
+    const h0=polar(110,110,R*.88,a0),h1=polar(110,110,R*.88,a1);
+    out=`<path d="M${h0.x} ${h0.y} A${R*.88} ${R*.88} 0 0 1 ${h1.x} ${h1.y}" fill="none" stroke="#FFDD8F" stroke-width="3" opacity=".9"/>`;
+    out+=[.4,.56,.7].map((k,t)=>{const p=P(k,srand(i*5+t)*hw*.28);return `<circle cx="${p.x}" cy="${p.y}" r="${2.2*s}" fill="#FFD97A"/>`;}).join("");
+  }else if(food==="cake"){const a0=-90+i*step+step*.14,a1=-90+(i+1)*step-step*.14;
+    const h0=polar(110,110,R*.62,a0),h1=polar(110,110,R*.62,a1),a=P(.62,0),b=P(.4,hw*.3);
+    out=`<path d="M${h0.x} ${h0.y} A${R*.62} ${R*.62} 0 0 1 ${h1.x} ${h1.y}" fill="none" stroke="#FFFDF7" stroke-width="2.6" stroke-dasharray="6 5"/><circle cx="${a.x}" cy="${a.y}" r="${5*s}" fill="#FFFDF7"/><circle cx="${b.x}" cy="${b.y}" r="${4*s}" fill="#E23A4E"/><circle cx="${b.x-1.2*s}" cy="${b.y-1.2*s}" r="${1.3*s}" fill="#FF9FA8"/>`;
+  }else{out=[[.62,0,4.5],[.42,hw*.35,3],[.76,-hw*.3,3]].map(([rf,off,rr])=>{const p=P(rf,off);return `<circle cx="${p.x}" cy="${p.y}" r="${rr*s}" fill="#5C3317"/>`;}).join("");}
+  return out;
+}
+function foodSVG(key,d,o={}){
+  const f=FOODS[key],u=++UID,active=o.active||new Set(),all=!!o.colorAll,pop=o.pop??7,
+    inter=!!o.interactive,as=o.activeStroke||null,R=f.r,step=360/d;
+  let slices="";
+  for(let i=0;i<d;i++){
+    const a0=-90+i*step,a1=a0+step,mid=(a0+a1)/2,on=active.has(i);
+    const dx=on?+(Math.cos(mid*Math.PI/180)*pop).toFixed(2):0,dy=on?+(Math.sin(mid*Math.PI/180)*pop).toFixed(2):0;
+    const fill=(all||on)?`url(#g${u})`:f.pale,stroke=on&&as?as:"#FFFDF7",sw=on&&as?3.5:2.5,op=all||on?1:.13;
+    slices+=`<g class="slice${on?" on":""}" data-i="${i}" transform="translate(${dx} ${dy})"${inter?` tabindex="0" role="button" aria-label="حتة رقم ${ar(i+1)} من ${ar(d)}"`:""}><path d="${sector(110,110,R,a0,a1)}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}" stroke-linejoin="round"/><g opacity="${op}" pointer-events="none">${decor(key,i,d,R)}</g></g>`;
+  }
+  let center="";
+  if(key==="cake")center=`<circle cx="110" cy="110" r="7" fill="#E23A4E"/><circle cx="108" cy="108" r="2" fill="#FF9FA8"/>`;
+  if(key==="orange")center=`<circle cx="110" cy="110" r="5.5" fill="#FFE0B2"/>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" role="img" aria-label="${f.ind} متقسمة ${ar(d)} حتت"><defs><radialGradient id="g${u}" cx="42%" cy="38%" r="75%"><stop offset="0%" stop-color="${f.fill[0]}"/><stop offset="100%" stop-color="${f.fill[1]}"/></radialGradient></defs><ellipse cx="110" cy="208" rx="80" ry="8" fill="rgba(90,50,10,.12)"/><circle cx="110" cy="110" r="103" fill="#FFFDF7" stroke="#F0DFC6" stroke-width="3"/><circle cx="110" cy="110" r="97" fill="none" stroke="#F7EBD7" stroke-width="2"/><circle cx="110" cy="110" r="92" fill="${f.base}"/>${f.ring?`<circle cx="110" cy="110" r="86" fill="${f.ring}"/>`:""}${key==="pizza"?`<circle cx="110" cy="110" r="86" fill="none" stroke="#B85E10" stroke-width="2" opacity=".6"/>`:""}${slices}${center}</svg>`;
+}
+function mascotSVG(){
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><ellipse cx="100" cy="188" rx="56" ry="7" fill="rgba(90,50,10,.14)"/><path d="M156 112 q18 -6 22 -22" stroke="#E8862E" stroke-width="10" fill="none" stroke-linecap="round"/><path d="M44 112 q-18 -4 -22 -18" stroke="#E8862E" stroke-width="10" fill="none" stroke-linecap="round"/><circle cx="100" cy="110" r="58" fill="#E8862E" stroke="#B85E10" stroke-width="3"/><circle cx="100" cy="110" r="49" fill="#FFC53D"/><circle cx="66" cy="84" r="7" fill="#E8402F" stroke="#C93A30" stroke-width="1.5"/><circle cx="134" cy="84" r="7" fill="#E8402F" stroke="#C93A30" stroke-width="1.5"/><circle cx="100" cy="151" r="7" fill="#E8402F" stroke="#C93A30" stroke-width="1.5"/><circle cx="61" cy="128" r="5.5" fill="#2FBF71"/><circle cx="139" cy="128" r="5.5" fill="#2FBF71"/><circle cx="72" cy="118" r="6" fill="#FF9F9F" opacity=".75"/><circle cx="128" cy="118" r="6" fill="#FF9F9F" opacity=".75"/><circle cx="86" cy="102" r="9" fill="#fff"/><circle cx="114" cy="102" r="9" fill="#fff"/><circle cx="87.5" cy="103" r="4.5" fill="#2B1608"/><circle cx="112.5" cy="103" r="4.5" fill="#2B1608"/><circle cx="89" cy="101" r="1.6" fill="#fff"/><circle cx="114" cy="101" r="1.6" fill="#fff"/><g class="mouth"><path d="M88 121 q12 15 24 0 z" fill="#7A3B12"/><ellipse cx="100" cy="128" rx="6" ry="3.4" fill="#FF7BAC"/></g><ellipse cx="100" cy="42" rx="33" ry="15" fill="#FFFDF7" stroke="#E8D9C2" stroke-width="2"/><circle cx="79" cy="32" r="13" fill="#FFFDF7" stroke="#E8D9C2" stroke-width="2"/><circle cx="100" cy="26" r="15" fill="#FFFDF7" stroke="#E8D9C2" stroke-width="2"/><circle cx="121" cy="32" r="13" fill="#FFFDF7" stroke="#E8D9C2" stroke-width="2"/><rect x="70" y="38" width="60" height="12" rx="6" fill="#FFFDF7" stroke="#E8D9C2" stroke-width="2"/></svg>`;
+}
+const fracHTML=(n,d,c="")=>`<span class="frac ${c}"><b class="num">${ar(n)}</b><span class="bar"></span><b class="den">${ar(d)}</b></span>`;
+
+/* ================= audio ================= */
+let AC=null,master=null,muted=false,noiseBuf=null,scrib=null;
+try{muted=localStorage.getItem("pz_mute")==="1";}catch(e){}
+function initAudio(){
+  try{
+    if(!AC){AC=new (window.AudioContext||window.webkitAudioContext)();master=AC.createGain();master.gain.value=.5;master.connect(AC.destination);
+      noiseBuf=AC.createBuffer(1,AC.sampleRate*1.2,AC.sampleRate);const ch=noiseBuf.getChannelData(0);
+      for(let i=0;i<ch.length;i++)ch[i]=Math.random()*2-1;}
+    if(AC&&AC.state==="suspended")AC.resume().catch(()=>{});
+  }catch(e){AC=null;}
+}
+function tone(f,t,dur,type="sine",vol=.2,slide=0){
+  if(!AC||muted)return;
+  try{
+    const o=AC.createOscillator(),g=AC.createGain(),t0=AC.currentTime+t;
+    o.type=type;o.frequency.setValueAtTime(f,t0);
+    if(slide)o.frequency.exponentialRampToValueAtTime(slide,t0+dur);
+    g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(vol,t0+.015);
+    g.gain.exponentialRampToValueAtTime(.001,t0+dur);
+    o.connect(g);g.connect(master);o.start(t0);o.stop(t0+dur+.05);
+  }catch(e){}
+}
+const sfx={
+  pop(){tone(300,0,.09,"triangle",.22,520);},
+  click(){tone(620,0,.06,"square",.07);},
+  good(){[523,659,784,1047].forEach((f,i)=>tone(f,i*.09,.22,"triangle",.2));},
+  bad(){tone(300,0,.18,"sine",.15,220);tone(220,.16,.24,"sine",.12);},
+  star(){tone(1200,0,.18,"sine",.14,1900);},
+  win(){[523,659,784,1047,1319].forEach((f,i)=>tone(f,i*.11,.3,"triangle",.2));tone(523,.55,.6,"sine",.12);tone(784,.55,.6,"sine",.1);}
+};
+function scribStart(){
+  if(!AC||muted||scrib)return;
+  try{
+    const s=AC.createBufferSource(),bp=AC.createBiquadFilter(),g=AC.createGain();
+    s.buffer=noiseBuf;s.loop=true;bp.type="bandpass";bp.frequency.value=1500;bp.Q.value=.8;
+    g.gain.value=0;s.connect(bp);bp.connect(g);g.connect(master);s.start();
+    scrib={s,g};
+  }catch(e){scrib=null;}
+}
+function scribMove(v){try{if(scrib&&AC)scrib.g.gain.setTargetAtTime(clamp(.012+v*.05,0,.05),AC.currentTime,.03);}catch(e){}}
+function scribStop(){if(!scrib)return;const{s,g}=scrib;scrib=null;
+  try{g.gain.setTargetAtTime(0,AC.currentTime,.04);setTimeout(()=>{try{s.stop();}catch(e){}},220);}catch(e){}}
+
+/* ================= reader + recorded voice (Clips folder) ================= */
+const TEXT={"ui_welcome_intro":"أهلا بيك في بيتزا الكسور! أنا بيتزا، وهنلعب سوا ونتعلم النص والربع والثلث لحد العشر. دوس على الزرار الأحمر: يلا نبدأ!","ui_locked_stage_started":"المرحلة دي لسه مقفولة! خلّص اللي قبلها الأول يا بطل.","ui_locked_stage_not_started":"دوس على يلا نبدأ الأول!","ui_sound_on":"الصوت اشتغل! يلا نكمل!","ui_rate_changed":"دلوقتي سرعتي كده.","ui_restart_confirm":"متأكد إنك عايز تبدأ من الأول؟","ui_restart_cancel":"تمام! نكمل لعب.","ui_praise_correct":"صح! برافو عليك!","ui_wrong_call":"غلط!","ui_wrong_try":"غلط! حاول تاني.","learn_stage_intro":"دي المرحلة الأولى: اتعلّم الأسماء!","learn_lesson_half":"قسمنا البيتزا حتتين قد بعض. الحتة الواحدة اسمها نُص. بنكتبها واحد على اتنين. دوس على أي حتة وأنا أقولك اسمها!","learn_lesson_third":"قسمنا البيتزا تلاتة حتت قد بعض. الحتة الواحدة اسمها ثُلث. بنكتبها واحد على تلاتة. دوس على أي حتة وأنا أقولك اسمها!","learn_lesson_quarter":"قسمنا البيتزا أربعة حتت قد بعض. الحتة الواحدة اسمها رُبع. بنكتبها واحد على أربعة. دوس على أي حتة وأنا أقولك اسمها!","learn_lesson_fifth":"قسمنا البيتزا خمسة حتت قد بعض. الحتة الواحدة اسمها خُمس. بنكتبها واحد على خمسة. دوس على أي حتة وأنا أقولك اسمها!","learn_lesson_sixth":"قسمنا البيتزا ستة حتت قد بعض. الحتة الواحدة اسمها سُدس. بنكتبها واحد على ستة. دوس على أي حتة وأنا أقولك اسمها!","learn_lesson_seventh":"قسمنا البيتزا سبعة حتت قد بعض. الحتة الواحدة اسمها سُبع. بنكتبها واحد على سبعة. دوس على أي حتة وأنا أقولك اسمها!","learn_lesson_eighth":"قسمنا البيتزا تمانية حتت قد بعض. الحتة الواحدة اسمها ثُمن. بنكتبها واحد على تمانية. دوس على أي حتة وأنا أقولك اسمها!","learn_lesson_ninth":"قسمنا البيتزا تسعة حتت قد بعض. الحتة الواحدة اسمها تُسع. بنكتبها واحد على تسعة. دوس على أي حتة وأنا أقولك اسمها!","learn_lesson_tenth":"قسمنا البيتزا عشرة حتت قد بعض. الحتة الواحدة اسمها عُشر. بنكتبها واحد على عشرة. دوس على أي حتة وأنا أقولك اسمها!","learn_slice_tap_half":"دي نُص! واحد على اتنين.","learn_slice_tap_third":"دي ثُلث! واحد على تلاتة.","learn_slice_tap_quarter":"دي رُبع! واحد على أربعة.","learn_slice_tap_fifth":"دي خُمس! واحد على خمسة.","learn_slice_tap_sixth":"دي سُدس! واحد على ستة.","learn_slice_tap_seventh":"دي سُبع! واحد على سبعة.","learn_slice_tap_eighth":"دي ثُمن! واحد على تمانية.","learn_slice_tap_ninth":"دي تُسع! واحد على تسعة.","learn_slice_tap_tenth":"دي عُشر! واحد على عشرة.","learn_name_speak_half":"نُص. واحد على اتنين.","learn_name_speak_third":"ثُلث. واحد على تلاتة.","learn_name_speak_quarter":"رُبع. واحد على أربعة.","learn_name_speak_fifth":"خُمس. واحد على خمسة.","learn_name_speak_sixth":"سُدس. واحد على ستة.","learn_name_speak_seventh":"سُبع. واحد على سبعة.","learn_name_speak_eighth":"ثُمن. واحد على تمانية.","learn_name_speak_ninth":"تُسع. واحد على تسعة.","learn_name_speak_tenth":"عُشر. واحد على عشرة.","learn_repeat_intro_half":"ده اسمه نُص.","learn_repeat_intro_third":"ده اسمه ثُلث.","learn_repeat_intro_quarter":"ده اسمه رُبع.","learn_repeat_intro_fifth":"ده اسمه خُمس.","learn_repeat_intro_sixth":"ده اسمه سُدس.","learn_repeat_intro_seventh":"ده اسمه سُبع.","learn_repeat_intro_eighth":"ده اسمه ثُمن.","learn_repeat_intro_ninth":"ده اسمه تُسع.","learn_repeat_intro_tenth":"ده اسمه عُشر.","learn_repeat_call":"قول ورايا:","play_stage_intro":"ده ملعب الكسور!","play_sandbox_intro":"ده ملعب الكسور! اختار أكلة، وقسمها زي ما انت عايز، ودوس على الحتت عشان تاخدها. وأنا هقولك اسم الكسر.","play_food_switch_pizza":"دلوقتي البيتزا! يلا قسمها.","play_food_switch_watermelon":"دلوقتي البطيخة! يلا قسمها.","play_food_switch_orange":"دلوقتي البرتقالة! يلا قسمها.","play_food_switch_cake":"دلوقتي الكيكة! يلا قسمها.","play_food_switch_cookie":"دلوقتي البسكويتة! يلا قسمها.","play_food_label_pizza":"البيتزا","play_food_label_watermelon":"البطيخة","play_food_label_orange":"البرتقالة","play_food_label_cake":"الكيكة","play_food_label_cookie":"البسكويتة","play_we_cut":"قسمنا","play_parts_count_2":"حتتين قد بعض.","play_parts_count_3":"تلاتة حتت قد بعض.","play_parts_count_4":"أربعة حتت قد بعض.","play_parts_count_5":"خمسة حتت قد بعض.","play_parts_count_6":"ستة حتت قد بعض.","play_parts_count_7":"سبعة حتت قد بعض.","play_parts_count_8":"تمانية حتت قد بعض.","play_parts_count_9":"تسعة حتت قد بعض.","play_parts_count_10":"عشرة حتت قد بعض.","play_each_piece_called":"كل حتة اسمها","play_quick_half_d2":"خدنا نُص! يعني واحدة حتة من اتنين.","play_quick_half_d4":"خدنا نُص! يعني اتنين حتة من أربعة.","play_quick_half_d6":"خدنا نُص! يعني تلاتة حتة من ستة.","play_quick_half_d8":"خدنا نُص! يعني أربعة حتة من تمانية.","play_quick_half_d10":"خدنا نُص! يعني خمسة حتة من عشرة.","play_quick_third_d3":"خدنا ثُلث! يعني واحدة حتة من تلاتة.","play_quick_third_d6":"خدنا ثُلث! يعني اتنين حتة من ستة.","play_quick_third_d9":"خدنا ثُلث! يعني تلاتة حتة من تسعة.","play_quick_quarter_d4":"خدنا رُبع! يعني واحدة حتة من أربعة.","play_quick_quarter_d8":"خدنا رُبع! يعني اتنين حتة من تمانية.","play_whole_pizza":"واحد كامل! يعني البيتزا كلها!","play_whole_watermelon":"واحد كامل! يعني البطيخة كلها!","play_whole_orange":"واحد كامل! يعني البرتقالة كلها!","play_whole_cake":"واحد كامل! يعني الكيكة كلها!","play_whole_cookie":"واحد كامل! يعني البسكويتة كلها!","play_clear_all":"رجعنا كل الحتت! فاضية تاني.","play_surprise_call":"فاجأة!","play_surprise_and_took":"وأخدنا","play_took_pieces_0":"أخدنا ولا حتة","play_took_pieces_1":"أخدنا واحدة حتة","play_took_pieces_2":"أخدنا اتنين حتة","play_took_pieces_3":"أخدنا تلاتة حتة","play_took_pieces_4":"أخدنا أربعة حتة","play_took_pieces_5":"أخدنا خمسة حتة","play_took_pieces_6":"أخدنا ستة حتة","play_took_pieces_7":"أخدنا سبعة حتة","play_took_pieces_8":"أخدنا تمانية حتة","play_took_pieces_9":"أخدنا تسعة حتة","play_took_pieces_10":"أخدنا عشرة حتة","play_from_parts_2":"من اتنين","play_from_parts_3":"من تلاتة","play_from_parts_4":"من أربعة","play_from_parts_5":"من خمسة","play_from_parts_6":"من ستة","play_from_parts_7":"من سبعة","play_from_parts_8":"من تمانية","play_from_parts_9":"من تسعة","play_from_parts_10":"من عشرة","play_current_prefix":"دلوقتي عندك","quiz_write_stage_intro":"دي المرحلة التانية: شوف واكتب!","quiz_write_stage_extra":"هنا هتختار الكسر الصح، وبعدين تتدرّب تكتبه بصباعك على النقط!","quiz_write_prompt_pizza":"بصّ على البيتزا. الجزء الملوّن اسمه إيه؟ اختار الكسر الصح من التلاتة.","quiz_write_prompt_orange":"بصّ على البرتقالة. الجزء الملوّن اسمه إيه؟ اختار الكسر الصح من التلاتة.","quiz_write_prompt_cake":"بصّ على الكيكة. الجزء الملوّن اسمه إيه؟ اختار الكسر الصح من التلاتة.","quiz_write_prompt_watermelon":"بصّ على البطيخة. الجزء الملوّن اسمه إيه؟ اختار الكسر الصح من التلاتة.","quiz_write_why_1":"دي نُص! بنكتبها واحد على اتنين.","quiz_write_why_2":"دي رُبع! بنكتبها واحد على أربعة.","quiz_write_why_3":"دي ثُلثين! بنكتبها اتنين على تلاتة.","quiz_write_why_4":"دي تلاتة أرباع! بنكتبها تلاتة على أربعة.","quiz_write_why_5":"دي خُمسين! بنكتبها اتنين على خمسة.","quiz_write_trace_invite":"اتدرّب تكتب الكسر بصباعك على النقط، وبعدين دوس خلّصت!","quiz_write_hint":"عدّ الحتت الملوّنة الأول، وبعدين عدّ كل الحتت… جرّب تاني يا بطل!","quiz_write_readback_1":"الكسر الصح هو نُص.","quiz_write_readback_2":"الكسر الصح هو رُبع.","quiz_write_readback_3":"الكسر الصح هو ثُلثين.","quiz_write_readback_4":"الكسر الصح هو تلاتة أرباع.","quiz_write_readback_5":"الكسر الصح هو خُمسين.","quiz_write_readback_trace":"اتدرّب تكتبه على النقط، وبعدين دوس خلّصت!","quiz_tf_stage_intro":"دي المرحلة التالتة: صح ولا غلط!","quiz_tf_praise_false_statement":"غلط! برافو عليك!","quiz_tf_question_quarter":"هل الجزء الملوّن ده يمثّل رُبع؟","quiz_tf_question_half":"هل الجزء الملوّن ده يمثّل نُص؟","quiz_tf_question_three_quarters":"هل الجزء الملوّن ده تلاتة أرباع؟","quiz_tf_question_two_quarters_half":"هل الرُبعين قدّ النُص بالظبط؟","quiz_tf_question_five_tenths_half":"هل خمسة أعشار قدّ النُص بالظبط؟","quiz_tf_why_1":"البيتزا اتقسمت أربعة حتت قد بعض، وأخدنا حتة واحدة، يعني رُبع.","quiz_tf_why_2":"ده ثُلث مش رُبع، لأن البرتقالة اتقسمت تلاتة حتت.","quiz_tf_why_3":"حتة من اتنين قد بعض، يعني نُص.","quiz_tf_why_4":"تلات حتت من أربعة، يعني تلاتة أرباع.","quiz_tf_why_5":"الرُبعين قدّ النُص بالظبط، بصّ عليهم!","quiz_tf_why_6":"ده خُمس مش نُص، البطيخة اتقسمت خمسة حتت.","quiz_tf_why_7":"خمسة أعشار قدّ النُص بالظبط، نُص البطيخة!","quiz_tf_hint_single":"بصّ كويس وعدّ الحتت… وجرّب تاني يا بطل!","quiz_tf_hint_compare":"بصّ قدّ الحتت في الصورتين كويس… وجرّب تاني يا بطل!","quiz_listen_stage_intro":"دي المرحلة الرابعة: اسمع واختار!","quiz_listen_prompt_half":"فين نُص؟ دوس على الصورة الصح.","quiz_listen_prompt_quarter":"فين رُبع؟ دوس على الصورة الصح.","quiz_listen_prompt_third":"فين ثُلث؟ دوس على الصورة الصح.","quiz_listen_prompt_fifth":"فين خُمس؟ دوس على الصورة الصح.","quiz_listen_why_half":"ده نُص! الأكلة اتقسمت اتنين حتت وأخدنا حتة واحدة.","quiz_listen_why_quarter":"ده رُبع! الأكلة اتقسمت أربعة حتت وأخدنا حتة واحدة.","quiz_listen_why_third":"ده ثُلث! الأكلة اتقسمت تلاتة حتت وأخدنا حتة واحدة.","quiz_listen_why_fifth":"ده خُمس! الأكلة اتقسمت خمسة حتت وأخدنا حتة واحدة.","quiz_listen_hint_half":"اسمع تاني! إحنا بندور على نُص. عدّ حتت كل صورة.","quiz_listen_hint_quarter":"اسمع تاني! إحنا بندور على رُبع. عدّ حتت كل صورة.","quiz_listen_hint_third":"اسمع تاني! إحنا بندور على ثُلث. عدّ حتت كل صورة.","quiz_listen_hint_fifth":"اسمع تاني! إحنا بندور على خُمس. عدّ حتت كل صورة.","quiz_add_stage_intro":"دي المرحلة الخامسة: يلا نجمع!","quiz_add_prompt_1":"رُبع زائد رُبع يساوي كام؟ عدّ الحتت في الصحنين مع بعض!","quiz_add_prompt_2":"ثُلث زائد ثُلث يساوي كام؟ عدّ الحتت في الصحنين مع بعض!","quiz_add_prompt_3":"خُمسين زائد خُمس يساوي كام؟ عدّ الحتت في الصحنين مع بعض!","quiz_add_prompt_4":"رُبعين زائد رُبعين يساوي كام؟ عدّ الحتت في الصحنين مع بعض!","quiz_add_prompt_5":"عُشرين زائد تلاتة أعشار يساوي كام؟ عدّ الحتت في الصحنين مع بعض!","quiz_add_why_1":"رُبع زائد رُبع يساوي رُبعين! وده يساوي نُص بالظبط!","quiz_add_why_2":"ثُلث زائد ثُلث يساوي ثُلثين!","quiz_add_why_3":"خُمسين زائد خُمس يساوي تلاتة أخماس!","quiz_add_why_4":"رُبعين زائد رُبعين يساوي واحد كامل! يعني الأكلة كلها، واحد كامل!","quiz_add_why_5":"عُشرين زائد تلاتة أعشار يساوي خمسة أعشار! وده يساوي نُص بالظبط!","quiz_add_hint":"عدّ الحتت الملوّنة في الصحنين مع بعض… وجرّب تاني يا بطل!","finale_cert_downloaded":"الشهادة اتنزلت! علقها على الحيطة يا بطل.","finale_cert_download_failed":"مش قادر أنزل الصورة دلوقتي.","frac_half":"نُص","frac_third":"ثُلث","frac_quarter":"رُبع","frac_fifth":"خُمس","frac_sixth":"سُدس","frac_seventh":"سُبع","frac_eighth":"ثُمن","frac_ninth":"تُسع","frac_tenth":"عُشر","frac_two_thirds":"ثُلثين","frac_two_quarters":"رُبعين","frac_two_fifths":"خُمسين","frac_two_sixths":"سُدسين","frac_two_sevenths":"سُبعين","frac_two_eighths":"ثُمنين","frac_two_ninths":"تُسعين","frac_two_tenths":"عُشرين","frac_three_quarters":"تلاتة أرباع","frac_three_fifths":"تلاتة أخماس","frac_three_sixths":"تلاتة سداس","frac_three_sevenths":"تلاتة سباع","frac_three_eighths":"تلاتة أثمان","frac_three_ninths":"تلاتة تساع","frac_three_tenths":"تلاتة أعشار","frac_four_fifths":"أربعة أخماس","frac_four_sixths":"أربعة سداس","frac_four_sevenths":"أربعة سباع","frac_four_eighths":"أربعة أثمان","frac_four_ninths":"أربعة تساع","frac_four_tenths":"أربعة أعشار","frac_five_sixths":"خمسة سداس","frac_five_sevenths":"خمسة سباع","frac_five_eighths":"خمسة أثمان","frac_five_ninths":"خمسة تساع","frac_five_tenths":"خمسة أعشار","frac_six_sevenths":"ستة سباع","frac_six_eighths":"ستة أثمان","frac_six_ninths":"ستة تساع","frac_six_tenths":"ستة أعشار","frac_seven_eighths":"سبعة أثمان","frac_seven_ninths":"سبعة تساع","frac_seven_tenths":"سبعة أعشار","frac_eight_ninths":"تمانية تساع","frac_eight_tenths":"تمانية أعشار","frac_nine_tenths":"تسعة أعشار","frac_zero_pieces":"ولا حتة","frac_whole":"واحد كامل","overlay_complete_write_prefix":"برافو يا بطل! خلصت شوف واكتب!","overlay_complete_tf_prefix":"برافو يا بطل! خلصت صح ولا غلط!","overlay_complete_listen_prefix":"برافو يا بطل! خلصت اسمع واختار!","overlay_complete_add_prefix":"برافو يا بطل! خلصت يلا نجمع!","finale_congrats_prefix":"مبروووك! انت بقيت بطل الكسور!","finale_congrats_tail":"عرفت النص والربع والثلث لحد العشر، واتدربت تكتب الأرقام العربية بإيدك، وعرفت تجمع كمان!"};
+const EN={2:"half",3:"third",4:"quarter",5:"fifth",6:"sixth",7:"seventh",8:"eighth",9:"ninth",10:"tenth"};
+const EN_PL={3:"thirds",4:"quarters",5:"fifths",6:"sixths",7:"sevenths",8:"eighths",9:"ninths",10:"tenths"};
+const EN_NUM={2:"two",3:"three",4:"four",5:"five",6:"six",7:"seven",8:"eight",9:"nine"};
+const fracKey=(n,d)=>n<=0?"frac_zero_pieces":n===1?"frac_"+EN[d]:n===d?"frac_whole":`frac_${EN_NUM[n]}_${EN_PL[d]}`;
+const partsClips=(d,food)=>["play_we_cut","play_food_label_"+food,"play_parts_count_"+d];
+const STAGE_CLIP={learn:"learn_stage_intro",write:"quiz_write_stage_intro",tf:"quiz_tf_stage_intro",listen:"quiz_listen_stage_intro",add:"quiz_add_stage_intro"};
+
+const Reader={
+  el:$("#reader"),text:$("#readerText"),prog:$("#readerProg"),words:[],cum:[],total:1,
+  show(t){
+    this.words=t.replace(/\s+/g," ").trim().split(" ");this.cum=[];let s=0;
+    this.words.forEach(w=>{s+=w.length+1;this.cum.push(s);});this.total=Math.max(1,s);
+    this.text.innerHTML=this.words.map(w=>`<span>${w}</span>`).join(" ");
+    this.text.scrollTop=0;this.el.classList.add("talking");this.progress(0);
+  },
+  progress(p){
+    p=clamp(p,0,1);this.prog.style.width=(p*100).toFixed(1)+"%";
+    const target=p*this.total;let i=0;while(i<this.cum.length&&this.cum[i]<target)i++;
+    this.set(Math.min(i,this.words.length-1));
+  },
+  set(i){
+    const spans=this.text.children;
+    for(let k=0;k<spans.length;k++)spans[k].className=k<i?"read":k===i?"now":"";
+    const cur=spans[i];
+    if(cur){const top=cur.offsetTop,h=this.text.clientHeight;
+      if(top>this.text.scrollTop+h-24||top<this.text.scrollTop)this.text.scrollTop=Math.max(0,top-h/2);}
+  },
+  done(){this.el.classList.remove("talking");this.prog.style.width="100%";
+    [...this.text.children].forEach(s=>s.className="read");},
+  idle(t){this.el.classList.remove("talking");this.prog.style.width="0%";this.text.innerHTML=`<span class="read">${t}</span>`;}
+};
+
+/* Keep voice URLs same-origin and rooted at /clips/, including legacy Clips/ paths. */
+function clipUrl(path,key){
+  const clean=String(path||key+".wav").replace(/\\/g,"/").replace(/^\/?clips\//i,"");
+  if(clean.split("/").some(part=>part===".."||part===".")||clean.includes(":"))return "/clips/"+encodeURIComponent(key)+".wav";
+  return "/clips/"+clean.split("/").filter(Boolean).map(encodeURIComponent).join("/");
+}
+let clipManifest={};
+const clipsReady=fetch("/clips/manifest.json")
+  .then(response=>{if(!response.ok)throw new Error("Manifest unavailable");return response.json();})
+  .then(data=>{if(!data||typeof data!=="object"||Array.isArray(data))throw new Error("Invalid manifest");clipManifest=data;})
+  .catch(()=>voiceWarning("⚠️ دليل الصوت مش متاح — هنجرّب الملفات من /clips/، وتقدر تكمل بالكلام المكتوب."));
+
+/* One <audio> element, strictly one clip after another.
+   A queue item is a clip key, or {k, alt, then} for a line that may not be recorded yet:
+   if a /clips/ file is missing the alt clips play instead, or the words remain readable. */
+const Speech={
+  rate:1,token:0,queue:[],guard:0,raf:0,last:null,onDone:null,audio:new Audio(),missing:new Set(),
+  stop(){
+    this.token++;clearTimeout(this.guard);cancelAnimationFrame(this.raf);this.queue=[];this.onDone=null;
+    const a=this.audio;a.onended=a.onerror=null;try{a.pause();}catch(e){}
+  },
+  say(list,onDone){
+    list=[].concat(list).filter(Boolean);
+    this.stop();this.last=list.slice();this.queue=list.slice();this.onDone=onDone||null;
+    const my=this.token;this.guard=setTimeout(()=>{if(my===this.token)clipsReady.then(()=>{if(my===this.token)this.play();});},60);
+  },
+  play(){
+    const item=this.queue.shift();
+    if(item===undefined){Reader.done();const f=this.onDone;this.onDone=null;if(f)f();return;}
+    const opt=typeof item!=="string",key=opt?item.k:item,text=TEXT[key]||"",my=this.token,a=this.audio;
+    let over=false;
+    const finish=()=>{if(over||my!==this.token)return;over=true;clearTimeout(this.guard);cancelAnimationFrame(this.raf);
+      a.onended=a.onerror=null;Reader.done();if(opt&&item.then)this.queue.unshift(...item.then);
+      this.guard=setTimeout(()=>{if(my===this.token)this.play();},70);};
+    const gone=()=>{if(over||my!==this.token)return;over=true;clearTimeout(this.guard);cancelAnimationFrame(this.raf);
+      a.onended=a.onerror=null;this.missing.add(key);
+      voiceWarning();
+      if(opt&&item.alt&&item.alt.length){this.queue.unshift(...item.alt);this.play();}
+      else{over=false;silent();}};
+    /* muted or blocked by the browser: show the words with the same pacing */
+    const silent=()=>{if(over||my!==this.token)return;Reader.show(text);
+      const dur=Math.max(900,text.length*75/this.rate),t0=performance.now();
+      const step=()=>{if(over||my!==this.token)return;Reader.progress((performance.now()-t0)/dur);this.raf=requestAnimationFrame(step);};
+      step();clearTimeout(this.guard);this.guard=setTimeout(finish,dur);};
+    if(this.missing.has(key)){gone();return;}
+    if(muted){silent();return;}
+    a.onended=finish;a.onerror=gone;
+    a.src=clipUrl(clipManifest[key]?.path,key);a.defaultPlaybackRate=this.rate;a.playbackRate=this.rate;
+    this.guard=setTimeout(finish,30000);
+    const p=a.play();
+    const track=()=>{if(over||my!==this.token)return;Reader.show(text);
+      const step=()=>{if(over||my!==this.token)return;if(a.duration)Reader.progress(a.currentTime/a.duration);this.raf=requestAnimationFrame(step);};
+      step();};
+    if(p&&p.then)p.then(track,e=>{if(e&&e.name==="NotSupportedError")gone();else if(e&&e.name==="NotAllowedError"){voiceWarning("🔊 اضغط اسمع تاني لتشغيل الصوت — تقدر تتابع الكلام المكتوب.");silent();}else gone();});else track();
+  },
+  skip(){const f=this.onDone;this.stop();Reader.done();if(f)f();}
+};
+function voiceWarning(message="⚠️ الصوت ده مش متاح — تقدر تكمل بالكلام المكتوب وتجرب صوت تاني."){
+  const n=$("#voiceNote");n.textContent=message;n.setAttribute("role","status");n.classList.remove("hidden");
+}
+
+/* ================= confetti ================= */
+const cvs=$("#fx"),ctx=cvs.getContext("2d");
+let parts=[],raf=0,CW=0,CH=0;
+const FXC=["#FF5A4E","#FFC53D","#2FBF71","#3E7BFA","#9B5DE5","#FF7BAC","#FF9F1C"];
+function fxResize(){const d=Math.min(devicePixelRatio||1,2);CW=innerWidth;CH=innerHeight;
+  cvs.width=CW*d;cvs.height=CH*d;cvs.style.width=CW+"px";cvs.style.height=CH+"px";ctx.setTransform(d,0,0,d,0,0);}
+addEventListener("resize",fxResize);fxResize();
+function fxLoop(){
+  if(!parts.length){raf=0;ctx.clearRect(0,0,CW,CH);return;}
+  ctx.clearRect(0,0,CW,CH);parts=parts.filter(p=>p.life>0&&p.y<CH+40);
+  for(const p of parts){p.vy+=p.g;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.rot+=p.vr;p.life--;
+    ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.rot);ctx.globalAlpha=clamp(p.life/25,0,1);ctx.fillStyle=p.c;
+    if(p.shape)ctx.fillRect(-p.s/2,-p.s/2,p.s,p.s*.6);else{ctx.beginPath();ctx.arc(0,0,p.s/2,0,7);ctx.fill();}
+    ctx.restore();}
+  raf=requestAnimationFrame(fxLoop);
+}
+const fxStart=()=>{if(!raf)raf=requestAnimationFrame(fxLoop);};
+function burst(x,y,n=28){
+  if(reduced)return;
+  for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,sp=3+Math.random()*6;
+    parts.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-3,g:.14,rot:Math.random()*6,vr:(Math.random()-.5)*.3,
+      s:5+Math.random()*7,c:FXC[i%FXC.length],shape:Math.random()>.4,life:55+Math.random()*40});}
+  fxStart();
+}
+function rain(n=130){
+  if(reduced)return;
+  for(let i=0;i<n;i++)parts.push({x:Math.random()*CW,y:-20-Math.random()*CH*.5,vx:(Math.random()-.5)*2,vy:2+Math.random()*3,g:.03,
+    rot:Math.random()*6,vr:(Math.random()-.5)*.25,s:6+Math.random()*8,c:FXC[i%FXC.length],shape:Math.random()>.4,life:230+Math.random()*80});
+  fxStart();
+}
+
+/* ================= state / nav ================= */
+const STAGES=["welcome","learn","play","write","tf","listen","add","finale"];
+const IDX=Object.fromEntries(STAGES.map((k,i)=>[k,i]));
+const NEXT={learn:"play",play:"write",write:"tf",tf:"listen",listen:"add",add:"finale"};
+const NODES=[{k:"learn",ico:"📖",lbl:"اتعلّم",num:"١"},{k:"play",ico:"🍕",lbl:"الملعب"},
+  {k:"write",ico:"✍️",lbl:"اكتب",num:"٢"},{k:"tf",ico:"🤔",lbl:"صح وغلط",num:"٣"},
+  {k:"listen",ico:"👂",lbl:"اسمع",num:"٤"},{k:"add",ico:"➕",lbl:"اجمع",num:"٥"},{k:"finale",ico:"🏆",lbl:"الشهادة"}];
+const TITLE={learn:"اتعلّم الأسماء",play:"ملعب الكسور",write:"شوف واكتب",tf:"صح ولا غلط",listen:"اسمع واختار",add:"يلا نجمع",finale:"الشهادة"};
+const ORD={learn:"الأولى",write:"التانية",tf:"التالتة",listen:"الرابعة",add:"الخامسة"};
+const SNUM={learn:1,write:2,tf:3,listen:4,add:5};
+const state={stage:"welcome",started:false,introHeard:false,unlocked:0,stars:0,learnIndex:0,hl:0,
+  sandbox:{food:"pizza",d:4,taken:new Set(),rot:0}};
+const completed=new Set(),AWARDED=new Set();
+const QSTATE={},QDONE={};
+const SAVE_KEY="pz_progress";
+let resumeStage=null;
+function save(){try{localStorage.setItem(SAVE_KEY,JSON.stringify({stage:state.stage,unlocked:state.unlocked,stars:state.stars,
+  learnIndex:state.learnIndex,completed:[...completed],qdone:QDONE,awarded:[...AWARDED]}));}catch(e){}}
+function restore(){try{const s=JSON.parse(localStorage.getItem(SAVE_KEY));if(!s)return;
+  state.unlocked=clamp(s.unlocked|0,0,STAGES.length-1);state.stars=s.stars|0;state.learnIndex=clamp(s.learnIndex|0,0,8);
+  (s.completed||[]).forEach(k=>completed.add(k));(s.awarded||[]).forEach(k=>AWARDED.add(k));Object.assign(QDONE,s.qdone||{});
+  if(STAGES.includes(s.stage)&&s.stage!=="welcome")resumeStage=s.stage;}catch(e){}}
+function award(k,i,el){const id=k+":"+i;if(QDONE[k]||AWARDED.has(id))return;AWARDED.add(id);flyStar(el);save();}
+let advanceTimer=null;
+function scheduleAdvance(fn,ms){clearTimeout(advanceTimer);advanceTimer=setTimeout(fn,ms);}
+function updateStars(bump=true){$("#starCount").textContent=ar(state.stars);
+  if(bump){const p=$("#starPill");p.classList.remove("bump");void p.offsetWidth;p.classList.add("bump");}}
+function flyStar(el){
+  state.stars++;
+  if(reduced){updateStars();return;}
+  const r=el.getBoundingClientRect(),t=$("#starPill").getBoundingClientRect();
+  const s=document.createElement("span");s.className="fly-star";s.textContent="⭐";
+  s.style.left=(r.left+r.width/2-14)+"px";s.style.top=(r.top+r.height/2-14)+"px";document.body.appendChild(s);
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+    s.style.transform=`translate(${t.left+t.width/2-(r.left+r.width/2)}px,${t.top+t.height/2-(r.top+r.height/2)}px) scale(.4)`;s.style.opacity=".2";}));
+  setTimeout(()=>{s.remove();updateStars();sfx.star();},820);
+}
+function renderJourney(){
+  const nav=$("#journey");nav.innerHTML="";
+  NODES.forEach(n=>{
+    const locked=IDX[n.k]>state.unlocked;
+    const b=document.createElement("button");
+    b.className="j-node"+(state.stage===n.k?" current":"")+(completed.has(n.k)?" done":"")+(locked?" locked":"");
+    if(state.stage===n.k)b.setAttribute("aria-current","step");
+    b.innerHTML=`<span class="j-ico">${n.ico}${n.num?`<span class="j-num">${n.num}</span>`:""}</span><small>${n.lbl}</small>`;
+    b.onclick=()=>{initAudio();
+      if(locked){b.classList.remove("wiggle");void b.offsetWidth;b.classList.add("wiggle");sfx.bad();
+        Speech.say(state.started?"ui_locked_stage_started":"ui_locked_stage_not_started");return;}
+      sfx.click();state.started=true;goStage(n.k);};
+    nav.appendChild(b);
+  });
+}
+function goStage(k){
+  clearTimers();clearTimeout(advanceTimer);Speech.stop();scribStop();
+  state.stage=k;state.unlocked=Math.max(state.unlocked,IDX[k]);
+  const scr=["tf","listen","add"].includes(k)?"quiz":k;
+  $$(".screen").forEach(s=>s.classList.toggle("active",s.id==="scr-"+scr));
+  $("#overlay").classList.add("hidden");$("#confirmBox").classList.add("hidden");
+  renderJourney();
+  if(k==="learn")renderLearn();
+  else if(k==="play")renderPlay();
+  else if(k==="write")enterWrite();
+  else if(["tf","listen","add"].includes(k)){if(!QSTATE[k]||QDONE[k])initQuiz(k);renderQuiz(k,true);}
+  else if(k==="finale")renderFinale();
+  else if(k==="welcome")Speech.say(WELCOME_READ);
+  save();
+  window.scrollTo({top:0,behavior:reduced?"auto":"smooth"});
+}
+
+/* ================= welcome ================= */
+$("#welcomeMascot").innerHTML=mascotSVG();
+$("#readerFace").innerHTML=mascotSVG();
+$("#finaleMascot").innerHTML=mascotSVG();
+const WELCOME_READ=["ui_welcome_intro"];
+Reader.idle("دوس على 🔊 في أي وقت عشان أقرأ لك الكلام.");
+$("#welcomeRead").onclick=()=>{initAudio();sfx.click();Speech.say(WELCOME_READ);};
+$("#startBtn").onclick=()=>{initAudio();state.started=true;sfx.good();burst(innerWidth/2,innerHeight*.4,36);const k=resumeStage||"learn";resumeStage=null;goStage(k);};
+
+/* ================= learn ================= */
+function learnRead(){return [STAGE_CLIP.learn,"learn_lesson_"+EN[state.learnIndex+2]];}
+function renderLearnPizza(){
+  const d=state.learnIndex+2;
+  $("#learnPizza").innerHTML=foodSVG("pizza",d,{active:new Set([state.hl]),colorAll:true,pop:9,interactive:true,activeStroke:"#FF5A4E"});
+}
+function renderLearn(){
+  const d=state.learnIndex+2,chips=$("#nameChips");chips.innerHTML="";
+  for(let x=2;x<=10;x++){
+    const b=document.createElement("button");b.className="chip"+(x===d?" current":"");
+    b.innerHTML=`<b>${NAME[x]}</b><small>١/${ar(x)}</small>`;
+    b.onclick=()=>{sfx.click();state.learnIndex=x-2;state.hl=0;renderLearn();
+      Speech.say(["frac_"+EN[x],...partsClips(x,"pizza")]);};
+    chips.appendChild(b);
+  }
+  $("#learnName").textContent=NAME[d];
+  $("#learnFrac").innerHTML=fracHTML(1,d,"big");
+  $("#learnSentence").innerHTML=`${partsSentence(d,"البيتزا")} الحتة الواحدة اسمها <b style="color:var(--tomato-d)">${NAME[d]}</b>!<br>بنكتبها بالأرقام العربية: <b>${ar(1)}</b> فوق و<b>${ar(d)}</b> تحت.`;
+  $("#learnFormal").textContent=`📚 وبالفصحى بنقول: ${FORMAL[d]}`;
+  $("#learnCounter").textContent=`${ar(state.learnIndex+1)} / ${ar(9)}`;
+  $("#learnPrev").disabled=state.learnIndex===0;
+  $("#learnNext").innerHTML=state.learnIndex===8?"يلا على الملعب! 🍕":"التالي ⏭";
+  state.hl=clamp(state.hl,0,d-1);renderLearnPizza();save();
+  if(state.started)Speech.say(learnRead());
+}
+function learnSlice(i,kb){
+  state.hl=i;sfx.pop();renderLearnPizza();
+  if(kb){const g=$("#learnPizza").querySelector(`[data-i="${i}"]`);if(g)g.focus();}
+  const d=state.learnIndex+2;
+  Speech.say("learn_slice_tap_"+EN[d]);
+}
+$("#learnPizza").addEventListener("click",e=>{const g=e.target.closest(".slice");if(!g)return;initAudio();learnSlice(+g.dataset.i);});
+$("#learnPizza").addEventListener("keydown",e=>{if(e.key!=="Enter"&&e.key!==" ")return;const g=e.target.closest(".slice");if(!g)return;e.preventDefault();learnSlice(+g.dataset.i,true);});
+$("#learnNameSpeak").onclick=()=>{initAudio();sfx.click();const d=state.learnIndex+2;Speech.say("learn_name_speak_"+EN[d]);};
+$("#learnRepeat").onclick=()=>{initAudio();sfx.click();const d=state.learnIndex+2;Speech.say(["learn_repeat_intro_"+EN[d],"learn_repeat_call","frac_"+EN[d],"frac_"+EN[d]]);};
+$("#learnRead").onclick=()=>{initAudio();sfx.click();Speech.say(learnRead());};
+$("#learnPrev").onclick=()=>{sfx.click();if(state.learnIndex>0){state.learnIndex--;state.hl=0;renderLearn();}};
+$("#learnNext").onclick=()=>{sfx.click();if(state.learnIndex<8){state.learnIndex++;state.hl=0;renderLearn();}
+  else{completed.add("learn");sfx.good();goStage("play");}};
+
+/* ================= play ================= */
+const PLAY_READ="play_sandbox_intro";
+function renderPlayControls(){
+  const sb=state.sandbox,fc=$("#foodChips");fc.innerHTML="";
+  Object.entries(FOODS).forEach(([k,f])=>{
+    const b=document.createElement("button");b.className="chip"+(sb.food===k?" current":"");
+    b.innerHTML=`<b>${f.emoji} ${f.ind}</b>`;
+    b.onclick=()=>{sfx.pop();sb.food=k;renderPlayControls();updatePlay();Speech.say("play_food_switch_"+k);};
+    fc.appendChild(b);
+  });
+  const dc=$("#denChips");dc.innerHTML="";
+  for(let d=2;d<=10;d++){
+    const b=document.createElement("button");b.className="chip"+(sb.d===d?" current":"");
+    b.innerHTML=`<b>${ar(d)}</b><small>${NAME[d]}</small>`;
+    b.onclick=()=>setDen(d,true);dc.appendChild(b);
+  }
+  $("#denRange").value=sb.d;$("#denVal").textContent=ar(sb.d);
+  $("#rotRange").value=sb.rot;$("#rotVal").textContent=ar(sb.rot)+"°";
+  const qt=$("#quickTakes");qt.innerHTML="";
+  [{n:2,l:"نُص"},{n:3,l:"ثُلث"},{n:4,l:"رُبع"}].forEach(({n,l})=>{
+    const ok=sb.d%n===0,b=document.createElement("button");
+    b.className="chip";b.disabled=!ok;b.innerHTML=`<b>خد ${l}</b><small>${ok?ar(sb.d/n)+" حتة":"مش بالظبط"}</small>`;
+    b.onclick=()=>{sb.taken=setOf(sb.d/n);sfx.good();updatePlay();
+      Speech.say({k:`play_quick_${EN[n]}_d${sb.d}`,alt:["play_current_prefix","frac_"+EN[n]]});};
+    qt.appendChild(b);
+  });
+}
+function setDen(d,speak){
+  const sb=state.sandbox;sb.d=d;sb.taken.clear();renderPlayControls();updatePlay();sfx.pop();
+  if(speak)Speech.say([...partsClips(d,sb.food),"play_each_piece_called","frac_"+EN[d]]);
+}
+function updatePlay(){
+  const sb=state.sandbox,n=sb.taken.size;
+  $("#playPizza").innerHTML=foodSVG(sb.food,sb.d,{active:sb.taken,colorAll:true,pop:11,interactive:true,activeStroke:"#FFC53D"});
+  $("#playRot").style.transform=`rotate(${sb.rot}deg)`;
+  $("#playFrac").innerHTML=fracHTML(n,sb.d,"big");
+  $("#playName").textContent=displayName(n,sb.d);
+  let m=n===0?"لسه ماخدناش ولا حتة 😋":`أخدنا ${ar(n)} من ${ar(sb.d)} حتت${n===sb.d?" — كلها! 🎉":""}`;
+  if(n===2&&DUAL_F[sb.d])m+=` • وبالفصحى: ${DUAL_F[sb.d]}`;
+  $("#playMeaning").textContent=m;
+}
+function renderPlay(){renderPlayControls();updatePlay();if(state.started)Speech.say(PLAY_READ);}
+function toggleSlice(i,kb){
+  const sb=state.sandbox;sb.taken.has(i)?sb.taken.delete(i):sb.taken.add(i);
+  sfx.pop();updatePlay();
+  if(kb){const g=$("#playPizza").querySelector(`[data-i="${i}"]`);if(g)g.focus();}
+  const n=sb.taken.size;
+  Speech.say(n===sb.d?"play_whole_"+sb.food:fracKey(n,sb.d));
+}
+$("#playPizza").addEventListener("click",e=>{const g=e.target.closest(".slice");if(!g)return;initAudio();toggleSlice(+g.dataset.i);});
+$("#playPizza").addEventListener("keydown",e=>{if(e.key!=="Enter"&&e.key!==" ")return;const g=e.target.closest(".slice");if(!g)return;e.preventDefault();toggleSlice(+g.dataset.i,true);});
+$("#denRange").oninput=e=>{initAudio();setDen(+e.target.value,false);};
+$("#denRange").onchange=e=>{Speech.say(partsClips(+e.target.value,state.sandbox.food));};
+$("#rotRange").oninput=e=>{state.sandbox.rot=+e.target.value;$("#rotVal").textContent=ar(state.sandbox.rot)+"°";
+  $("#playRot").style.transform=`rotate(${state.sandbox.rot}deg)`;};
+$("#takeAll").onclick=()=>{initAudio();const sb=state.sandbox;sb.taken=setOf(sb.d);sfx.good();updatePlay();
+  Speech.say("play_whole_"+sb.food);};
+$("#clearAll").onclick=()=>{initAudio();state.sandbox.taken.clear();sfx.pop();updatePlay();Speech.say("play_clear_all");};
+$("#spinBtn").onclick=()=>{initAudio();const sb=state.sandbox;sb.rot=(sb.rot+45+Math.floor(Math.random()*4)*15)%360;
+  sfx.pop();$("#rotRange").value=sb.rot;$("#rotVal").textContent=ar(sb.rot)+"°";$("#playRot").style.transform=`rotate(${sb.rot}deg)`;};
+$("#surprise").onclick=()=>{initAudio();const sb=state.sandbox,keys=Object.keys(FOODS);
+  sb.food=keys[Math.floor(Math.random()*keys.length)];sb.d=2+Math.floor(Math.random()*9);
+  sb.taken=setOf(1+Math.floor(Math.random()*sb.d));sb.rot=Math.floor(Math.random()*8)*45;
+  sfx.good();renderPlayControls();updatePlay();
+  Speech.say(["play_surprise_call",...partsClips(sb.d,sb.food),"play_surprise_and_took",fracKey(sb.taken.size,sb.d)]);};
+$("#playSpeak").onclick=()=>{initAudio();sfx.click();const sb=state.sandbox,n=sb.taken.size;
+  Speech.say([fracKey(n,sb.d),{k:"play_took_pieces_"+n,then:["play_from_parts_"+sb.d]}]);};
+$("#playRead").onclick=()=>{initAudio();sfx.click();Speech.say([PLAY_READ,"play_current_prefix",fracKey(state.sandbox.taken.size,state.sandbox.d)]);};
+$("#playNext").onclick=()=>{sfx.click();completed.add("play");goStage("write");};
+
+/* ================= guided tracing pads (practice only — no grading) ================= */
+const guideCache={};
+function guidePoints(d){
+  if(guideCache[d])return guideCache[d];
+  const S=200,c=document.createElement("canvas");c.width=S;c.height=S;
+  const g=c.getContext("2d",{willReadFrequently:true});
+  g.fillStyle="#000";g.textAlign="center";g.textBaseline="alphabetic";g.font=`700 150px ${FONT}`;
+  const m=g.measureText(AR[d]),asc=m.actualBoundingBoxAscent||110,desc=m.actualBoundingBoxDescent||0;
+  g.fillText(AR[d],S/2,S/2+(asc-desc)/2);
+  let data;try{data=g.getImageData(0,0,S,S).data;}catch(e){guideCache[d]=[{x:.5,y:.5}];return guideCache[d];}
+  const cand=[];for(let y=6;y<S-6;y+=3)for(let x=6;x<S-6;x+=3)if(data[(y*S+x)*4+3]>60)cand.push({x:x/S,y:y/S});
+  const pick=minD=>{const pts=[];for(const p of cand){if(pts.every(q=>Math.hypot((q.x-p.x)*S,(q.y-p.y)*S)>=minD))pts.push(p);if(pts.length>=28)break;}return pts;};
+  let pts=pick(17);if(pts.length<6)pts=pick(10);
+  guideCache[d]=pts.length?pts:[{x:.5,y:.5}];
+  return guideCache[d];
+}
+function makeTracePad(el){
+  const canvas=el.querySelector("canvas"),c=canvas.getContext("2d");
+  const pad={el,canvas,c,digit:1,pts:[],hit:[],strokes:[],cur:null,on:false,w:0,h:0,done:false};
+  pad.resize=()=>{const r=el.getBoundingClientRect();if(!r.width)return;const d=Math.min(devicePixelRatio||1,2);
+    pad.w=r.width;pad.h=r.height;canvas.width=Math.round(r.width*d);canvas.height=Math.round(r.height*d);
+    c.setTransform(d,0,0,d,0,0);pad.draw();};
+  if(window.ResizeObserver)new ResizeObserver(()=>pad.resize()).observe(el);else addEventListener("resize",pad.resize);
+  pad.setDigit=d=>{pad.digit=d;pad.pts=guidePoints(d);pad.hit=pad.pts.map(()=>false);pad.strokes=[];pad.cur=null;pad.done=false;
+    el.querySelector(".hw-mark").textContent="";pad.draw();};
+  pad.draw=()=>{const{w,h}=pad;if(!w)return;c.clearRect(0,0,w,h);
+    c.save();c.textAlign="center";c.textBaseline="alphabetic";
+    if(!pad.on){c.fillStyle="rgba(139,106,70,.2)";c.font=`800 ${h*.5}px ${FONT}`;c.fillText("؟",w/2,h*.64);c.restore();return;}
+    c.font=`700 ${h*.75}px ${FONT}`;
+    const m=c.measureText(AR[pad.digit]),asc=m.actualBoundingBoxAscent||h*.55,desc=m.actualBoundingBoxDescent||0;
+    c.fillStyle="rgba(139,106,70,.1)";c.fillText(AR[pad.digit],w/2,h/2+(asc-desc)/2);
+    pad.pts.forEach((p,i)=>{const x=p.x*w,y=p.y*h;c.beginPath();
+      if(pad.hit[i]){c.fillStyle="#2FBF71";c.shadowColor="rgba(47,191,113,.6)";c.shadowBlur=8;c.arc(x,y,5,0,7);}
+      else{c.shadowBlur=0;c.fillStyle="rgba(139,106,70,.5)";c.arc(x,y,3.6,0,7);}
+      c.fill();c.shadowBlur=0;});
+    c.lineWidth=Math.max(8,w*.085);c.lineCap="round";c.lineJoin="round";c.strokeStyle="rgba(62,123,250,.9)";
+    c.shadowColor="rgba(62,123,250,.3)";c.shadowBlur=5;
+    pad.strokes.forEach(s=>{if(s.length===1){c.beginPath();c.arc(s[0].x*w,s[0].y*h,c.lineWidth/2,0,7);c.fillStyle="rgba(62,123,250,.9)";c.fill();return;}
+      c.beginPath();c.moveTo(s[0].x*w,s[0].y*h);for(let i=1;i<s.length;i++)c.lineTo(s[i].x*w,s[i].y*h);c.stroke();});
+    c.restore();};
+  const pt=e=>{const r=canvas.getBoundingClientRect();return{x:clamp((e.clientX-r.left)/r.width,0,1),y:clamp((e.clientY-r.top)/r.height,0,1)};};
+  let lastPop=0;
+  const mark=(x,y)=>{let changed=false;const R=.065;
+    pad.pts.forEach((p,i)=>{if(!pad.hit[i]&&Math.hypot(p.x-x,p.y-y)<R){pad.hit[i]=true;changed=true;}});
+    if(changed){const now=performance.now();if(now-lastPop>90){lastPop=now;tone(900+Math.random()*300,0,.05,"sine",.06);}
+      updateTraceProgress();
+      if(!pad.done&&pad.hit.every(Boolean)){pad.done=true;el.querySelector(".hw-mark").textContent="✅";
+        sfx.star();const r=el.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,14);}}};
+  const markSeg=(a,b)=>{const d=Math.hypot(b.x-a.x,b.y-a.y),n=Math.max(1,Math.ceil(d/.02));
+    for(let i=0;i<=n;i++)mark(a.x+(b.x-a.x)*i/n,a.y+(b.y-a.y)*i/n);};
+  canvas.addEventListener("pointerdown",e=>{if(!pad.on)return;initAudio();e.preventDefault();
+    try{canvas.setPointerCapture(e.pointerId);}catch(_){}
+    const p=pt(e);pad.cur=[p];pad.strokes.push(pad.cur);scribStart();mark(p.x,p.y);pad.draw();});
+  canvas.addEventListener("pointermove",e=>{if(!pad.cur)return;e.preventDefault();const p=pt(e),l=pad.cur[pad.cur.length-1];
+    const d=Math.hypot(p.x-l.x,p.y-l.y);if(d>.004){pad.cur.push(p);scribMove(d);markSeg(l,p);pad.draw();}});
+  const up=()=>{if(!pad.cur)return;pad.cur=null;scribStop();pad.draw();};
+  canvas.addEventListener("pointerup",up);canvas.addEventListener("pointercancel",up);
+  canvas.addEventListener("contextmenu",e=>e.preventDefault());
+  pad.clear=()=>{pad.strokes=[];pad.cur=null;pad.hit=pad.pts.map(()=>false);pad.done=false;
+    el.querySelector(".hw-mark").textContent="";updateTraceProgress();pad.draw();};
+  pad.rebuild=()=>{pad.pts=guidePoints(pad.digit);pad.hit=pad.pts.map(()=>false);pad.done=false;
+    pad.strokes.forEach(s=>s.forEach(p=>pad.pts.forEach((q,j)=>{if(Math.hypot(q.x-p.x,q.y-p.y)<.065)pad.hit[j]=true;})));
+    if(pad.hit.length&&pad.strokes.length&&pad.hit.every(Boolean)){pad.done=true;el.querySelector(".hw-mark").textContent="✅";}
+    else el.querySelector(".hw-mark").textContent="";
+    updateTraceProgress();pad.draw();};
+  return pad;
+}
+const padNum=makeTracePad($("#padNum")),padDen=makeTracePad($("#padDen"));
+function updateTraceProgress(){
+  const tot=padNum.pts.length+padDen.pts.length;
+  const hit=padNum.hit.filter(Boolean).length+padDen.hit.filter(Boolean).length;
+  $("#traceProg").innerHTML=padNum.on?`تتبّعت <b>${ar(hit)}</b> من <b>${ar(tot)}</b> نقطة 👆`:"اتتبع النقط بصباعك ✍️";
+}
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{
+  for(const k in guideCache)delete guideCache[k];
+  padNum.rebuild();padDen.rebuild();
+});
+
+/* ================= write stage (accurate multiple choice + guided tracing) ================= */
+const WRITE_QS=[
+  {n:1,d:2,food:"pizza",distr:[[1,3],[1,4]]},
+  {n:1,d:4,food:"orange",distr:[[1,2],[1,3]]},
+  {n:2,d:3,food:"pizza",distr:[[1,3],[1,2]]},
+  {n:3,d:4,food:"cake",distr:[[1,4],[2,4]]},
+  {n:2,d:5,food:"watermelon",distr:[[1,5],[3,5]]}
+];
+const WS={i:0,wrong:0,earned:0,answered:false};
+const writeQ=()=>WRITE_QS[WS.i];
+function writeQSpeech(){return ["quiz_write_prompt_"+writeQ().food];}
+function enterWrite(){
+  WS.i=0;WS.earned=0;renderWrite(false);
+  Speech.say([STAGE_CLIP.write,"quiz_write_stage_extra",...writeQSpeech()]);
+}
+function renderWrite(autoSpeak=true){
+  const q=writeQ();
+  WS.wrong=0;WS.answered=false;
+  $("#writeDots").innerHTML=WRITE_QS.map((_,i)=>`<i class="${i<WS.i?"done":i===WS.i?"now":""}"></i>`).join("");
+  $("#writeCount").textContent=`سؤال ${ar(WS.i+1)} من ${ar(WRITE_QS.length)}`;
+  $("#writePrompt").innerHTML=`الجزء الملوّن ده اسمه إيه؟ <span class="hl">اختار الكسر الصح</span> 👇`;
+  $("#writePizza").innerHTML=foodSVG(q.food,q.d,{active:setOf(q.n),pop:7});
+  const opts=$("#writeOptions");opts.innerHTML="";
+  shuffle([{n:q.n,d:q.d,ok:true},...q.distr.map(([n,d])=>({n,d,ok:false}))]).forEach(o=>{
+    const b=document.createElement("button");b.className="opt frac-opt";
+    b.innerHTML=fracHTML(o.n,o.d)+`<small class="opt-name">${displayName(o.n,o.d)}</small>`;
+    b.onclick=()=>answerWrite(b,o,q);opts.appendChild(b);
+  });
+  $("#writeQuizCard").className="card qcard";
+  $("#writeFb").hidden=true;$("#writeNext").hidden=true;
+  padNum.on=false;padDen.on=false;padNum.setDigit(q.n);padDen.setDigit(q.d);
+  padNum.resize();padDen.resize();
+  $("#traceLock").classList.remove("hidden");$("#traceCard").classList.remove("ready");
+  $("#hwDone").disabled=true;updateTraceProgress();
+  if(autoSpeak)Speech.say(writeQSpeech());
+}
+function enableTrace(){
+  padNum.on=true;padDen.on=true;padNum.draw();padDen.draw();
+  $("#traceLock").classList.add("hidden");$("#traceCard").classList.add("ready");
+  $("#hwDone").disabled=false;updateTraceProgress();
+}
+function stamp(el,text,kind){
+  el.textContent=text;el.className="stamp "+kind;void el.offsetWidth;el.classList.add("show");
+  clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove("show"),1800);
+}
+function answerWrite(btn,o,q){
+  if(WS.answered||btn.disabled)return;
+  initAudio();
+  const card=$("#writeQuizCard");
+  if(o.ok){
+    WS.answered=true;btn.classList.add("correct");
+    $$("#writeOptions .opt").forEach(b=>b.disabled=true);
+    if(!WS.wrong){WS.earned++;award("write",WS.i,btn);}
+    card.classList.add("state-good");stamp($("#writeStamp"),"صح!","good");sfx.good();
+    const r=btn.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,30);
+    $("#writeFb").hidden=false;$("#writeFb").className="qfeedback happy";
+    $("#writeFbText").innerHTML=`🎉 برافو! ${fracHTML(q.n,q.d,"mid")} = <b>${displayName(q.n,q.d)}</b> — اتدرّب تكتبها بإيدك ✍️`;
+    $("#writeNext").hidden=false;
+    enableTrace();
+    Speech.say(["ui_praise_correct","quiz_write_why_"+(WS.i+1),"quiz_write_trace_invite"]);
+  }else{
+    WS.wrong++;btn.classList.add("dead");btn.disabled=true;
+    card.classList.add("state-bad");card.classList.remove("shake");void card.offsetWidth;card.classList.add("shake");
+    stamp($("#writeStamp"),"غلط","bad");sfx.bad();
+    later(()=>card.classList.remove("state-bad"),1400);
+    const hint="عدّ الحتت الملوّنة الأول، وبعدين عدّ كل الحتت… جرّب تاني يا بطل!";
+    $("#writeFb").hidden=false;$("#writeFb").className="qfeedback try";
+    $("#writeFbText").innerHTML="💪 "+hint;$("#writeNext").hidden=true;
+    Speech.say(["ui_wrong_call","quiz_write_hint"]);
+  }
+}
+function advanceWrite(){
+  clearTimeout(advanceTimer);
+  if(WS.i+1<WRITE_QS.length){WS.i++;renderWrite(true);}
+  else{QDONE.write=true;completed.add("write");state.unlocked=Math.max(state.unlocked,IDX.write+1);renderJourney();save();
+    showOverlay("write",WS.earned,WRITE_QS.length);}
+}
+$("#hwClear").onclick=()=>{initAudio();if(!padNum.on)return;sfx.pop();padNum.clear();padDen.clear();};
+$("#hwDone").onclick=()=>{initAudio();if(!WS.answered)return;sfx.good();
+  const r=$("#traceCard").getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,20);advanceWrite();};
+$("#writeNext").onclick=()=>{if(!WS.answered)return;sfx.click();advanceWrite();};
+$("#writeRead").onclick=()=>{initAudio();sfx.click();const q=writeQ();
+  if(WS.answered)Speech.say(["quiz_write_readback_"+(WS.i+1),{k:"quiz_write_readback_trace",alt:["quiz_write_trace_invite"]}]);
+  else Speech.say(writeQSpeech());};
+
+/* ================= quiz engine (tf / listen / add) ================= */
+function initQuiz(k){QSTATE[k]={i:0,wrong:0,earned:0,locked:false};}
+const fracOpt=(n,d,ok)=>({html:fracHTML(n,d)+`<small class="opt-name">${displayName(n,d)}</small>`,correct:ok,cls:"frac-opt"});
+const pizzaHTML=(f,d,n)=>`<div class="pizza">${foodSVG(f,d,{active:setOf(n),pop:6})}</div>`;
+const QUIZ={
+  tf:{icon:"🤔",title:"صح ولا غلط",
+    qs:[
+      {vis:[{f:"pizza",d:4,n:1}],text:"هل الجزء الملوّن ده يمثّل رُبع؟",ans:true,
+        why:"البيتزا اتقسمت أربعة حتت قد بعض، وأخدنا حتة واحدة، يعني رُبع."},
+      {vis:[{f:"orange",d:3,n:1}],text:"هل الجزء الملوّن ده يمثّل رُبع؟",ans:false,
+        why:"ده ثُلث مش رُبع، لأن البرتقالة اتقسمت تلاتة حتت."},
+      {vis:[{f:"pizza",d:2,n:1}],text:"هل الجزء الملوّن ده يمثّل نُص؟",ans:true,
+        why:"حتة من اتنين قد بعض، يعني نُص."},
+      {vis:[{f:"cake",d:4,n:3}],text:"هل الجزء الملوّن ده تلاتة أرباع؟",ans:true,
+        why:"تلات حتت من أربعة، يعني تلاتة أرباع."},
+      {vis:[{f:"pizza",d:4,n:2},{f:"pizza",d:2,n:1}],cmp:true,text:"هل الرُبعين قدّ النُص بالظبط؟",ans:true,
+        why:"الرُبعين قدّ النُص بالظبط، بصّ عليهم!"},
+      {vis:[{f:"watermelon",d:5,n:1}],text:"هل الجزء الملوّن ده يمثّل نُص؟",ans:false,
+        why:"ده خُمس مش نُص، البطيخة اتقسمت خمسة حتت."},
+      {vis:[{f:"watermelon",d:10,n:5},{f:"watermelon",d:2,n:1}],cmp:true,text:"هل خمسة أعشار قدّ النُص بالظبط؟",ans:true,
+        why:"خمسة أعشار قدّ النُص بالظبط، نُص البطيخة!"}
+    ],
+    prompt:q=>`«${q.text}»`,
+    read:q=>q.text,
+    visual:q=>q.vis.map(v=>pizzaHTML(v.f,v.d,v.n)).join(q.cmp?'<span class="vs">⚖️</span>':""),
+    options:q=>[{html:"✅ صح",correct:q.ans===true,cls:"tf-opt yes"},{html:"❌ غلط",correct:q.ans===false,cls:"tf-opt no"}],
+    why:q=>q.why,
+    hint:q=>q.cmp?"بصّ قدّ الحتت في الصورتين كويس… وجرّب تاني يا بطل!":"بصّ كويس وعدّ الحتت… وجرّب تاني يا بطل!"},
+  listen:{icon:"👂",title:"اسمع واختار",
+    qs:[{d:2,others:[3,4],f:"pizza"},{d:4,others:[2,3],f:"orange"},{d:3,others:[2,5],f:"watermelon"},{d:5,others:[2,4],f:"cake"}],
+    prompt:q=>`اسمع كويس 👂 … فين <span class="hl">${NAME[q.d]}</span>؟`,
+    read:q=>`فين ${NAME_SP[q.d]}؟ دوس على الصورة الصح.`,
+    visual:()=>`<button class="btn cheese big-replay" id="replayBtn">🔊 اسمع تاني</button>`,
+    options:q=>shuffle([q.d,...q.others]).map(d=>({html:`<div class="pizza">${foodSVG(q.f,d,{active:setOf(1),pop:5})}</div>`,correct:d===q.d,cls:"pic-opt",reveal:NAME[d]})),
+    why:q=>`ده ${NAME_SP[q.d]}! الأكلة اتقسمت ${DENW[q.d]} حتت وأخدنا حتة واحدة.`,
+    hint:q=>`اسمع تاني! إحنا بندور على ${NAME_SP[q.d]}. عدّ حتت كل صورة.`},
+  add:{icon:"➕",title:"يلا نجمع",
+    qs:[
+      {a:1,b:1,d:4,f:"pizza",distr:[[1,4],[3,4]]},
+      {a:1,b:1,d:3,f:"orange",distr:[[1,3],[3,3]]},
+      {a:2,b:1,d:5,f:"watermelon",distr:[[2,5],[4,5]]},
+      {a:2,b:2,d:4,f:"pizza",distr:[[2,4],[3,4]]},
+      {a:2,b:3,d:10,f:"cookie",distr:[[4,10],[6,10]]}
+    ],
+    prompt:q=>`${countName(q.a,q.d)} ➕ ${countName(q.b,q.d)} = كام؟`,
+    read:q=>`${countName(q.a,q.d,true)} زائد ${countName(q.b,q.d,true)} يساوي كام؟ عدّ الحتت في الصحنين مع بعض!`,
+    visual:q=>`<div class="plate">${pizzaHTML(q.f,q.d,q.a)}${fracHTML(q.a,q.d,"mid")}</div><span class="math-sign">+</span>
+      <div class="plate">${pizzaHTML(q.f,q.d,q.b)}${fracHTML(q.b,q.d,"mid")}</div><span class="math-sign">=</span>
+      <div class="result-slot" id="addResult">؟</div>`,
+    options:q=>shuffle([fracOpt(q.a+q.b,q.d,true),...q.distr.map(([n,d])=>fracOpt(n,d,false))]),
+    after:q=>{const s=$("#addResult");if(!s)return;const sum=q.a+q.b;
+      s.classList.add("filled");s.innerHTML=`${pizzaHTML(q.f,q.d,sum)}${fracHTML(sum,q.d,"mid")}${sum===q.d?'<small class="opt-name">كلها! 🎉</small>':""}`;
+      s.querySelectorAll(".slice").forEach((sl,i)=>sl.style.animationDelay=(i*.06)+"s");},
+    why:q=>{const s=q.a+q.b;let t=`${countName(q.a,q.d,true)} زائد ${countName(q.b,q.d,true)} يساوي ${countName(s,q.d,true)}!`;
+      if(s===q.d)t+=" يعني الأكلة كلها، واحد كامل!";else if(s*2===q.d)t+=" وده يساوي نُص بالظبط!";return t;},
+    hint:()=>"عدّ الحتت الملوّنة في الصحنين مع بعض… وجرّب تاني يا بطل!"}
+};
+const TF_ASK=["quarter","quarter","half","three_quarters","two_quarters_half","half","five_tenths_half"].map(s=>"quiz_tf_question_"+s);
+const QSAY={
+  tf:{ask:(q,i)=>TF_ASK[i],good:(q,i)=>[q.ans?"ui_praise_correct":"quiz_tf_praise_false_statement","quiz_tf_why_"+(i+1)],
+      bad:q=>["ui_wrong_try",q.cmp?"quiz_tf_hint_compare":"quiz_tf_hint_single"]},
+  listen:{ask:q=>"quiz_listen_prompt_"+EN[q.d],good:q=>["ui_praise_correct","quiz_listen_why_"+EN[q.d]],
+      bad:q=>["ui_wrong_try","quiz_listen_hint_"+EN[q.d]]},
+  add:{ask:(q,i)=>"quiz_add_prompt_"+(i+1),good:(q,i)=>["ui_praise_correct","quiz_add_why_"+(i+1)],bad:()=>["ui_wrong_try","quiz_add_hint"]}
+};
+const askClip=k=>{const i=QSTATE[k].i;return QSAY[k].ask(QUIZ[k].qs[i],i);};
+function renderQuiz(k,first){
+  const cfg=QUIZ[k],st=QSTATE[k],q=cfg.qs[st.i];
+  st.locked=false;
+  $("#quizTitle").innerHTML=`<span class="stage-num">${ar(SNUM[k])}</span> ${cfg.icon} <em>${cfg.title}</em>`;
+  $("#quizDots").innerHTML=cfg.qs.map((_,i)=>`<i class="${i<st.i?"done":i===st.i?"now":""}"></i>`).join("");
+  $("#quizCount").textContent=`سؤال ${ar(st.i+1)} من ${ar(cfg.qs.length)}`;
+  $("#quizPrompt").innerHTML=cfg.prompt(q);
+  $("#quizVisual").innerHTML=cfg.visual(q);
+  const opts=$("#quizOptions");opts.innerHTML="";
+  cfg.options(q).forEach(o=>{const b=document.createElement("button");b.className="opt "+(o.cls||"");b.innerHTML=o.html;
+    b.onclick=()=>answer(k,b,o,q);opts.appendChild(b);});
+  $("#quizFb").hidden=true;$("#quizCard").className="card qcard";
+  const rp=$("#replayBtn");if(rp)rp.onclick=()=>{initAudio();sfx.click();pulsePrompt();Speech.say(askClip(k));};
+  if(state.started)Speech.say(first?[STAGE_CLIP[k],askClip(k)]:askClip(k));
+}
+function pulsePrompt(){const p=$("#quizPrompt");p.classList.remove("pulse");void p.offsetWidth;p.classList.add("pulse");}
+function answer(k,btn,o,q){
+  const cfg=QUIZ[k],st=QSTATE[k];
+  if(st.locked||btn.disabled)return;
+  initAudio();pulsePrompt();
+  const card=$("#quizCard"),fb=$("#quizFb");
+  if(o.correct){
+    st.locked=true;btn.classList.add("correct");
+    $$("#quizOptions .opt").forEach(b=>b.disabled=true);
+    if(o.reveal)btn.insertAdjacentHTML("beforeend",`<small class="opt-name">${o.reveal}</small>`);
+    if(!st.wrong){st.earned++;award(k,st.i,btn);}
+    card.classList.remove("state-bad");card.classList.add("state-good");
+    stamp($("#quizStamp"),"صح!","good");sfx.good();
+    const r=btn.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,30);
+    if(cfg.after)cfg.after(q);
+    const why=cfg.why(q);
+    fb.hidden=false;fb.className="qfeedback happy";$("#fbText").innerHTML="🎉 "+why;$("#fbNext").hidden=false;
+    /* next question when the voice finishes; the long timer is only a safety net */
+    scheduleAdvance(()=>advanceQuiz(k),30000);
+    Speech.say(QSAY[k].good(q,st.i),()=>scheduleAdvance(()=>advanceQuiz(k),1200));
+    $("#fbNext").onclick=()=>{sfx.click();clearTimeout(advanceTimer);advanceQuiz(k);};
+  }else{
+    st.wrong++;btn.classList.add("dead");btn.disabled=true;
+    card.classList.remove("state-good");card.classList.add("state-bad");
+    card.classList.remove("shake");void card.offsetWidth;card.classList.add("shake");
+    stamp($("#quizStamp"),"غلط","bad");sfx.bad();
+    later(()=>card.classList.remove("state-bad"),1400);
+    const hint=cfg.hint(q);
+    fb.hidden=false;fb.className="qfeedback try";$("#fbText").innerHTML="💪 "+hint;$("#fbNext").hidden=true;
+    Speech.say(QSAY[k].bad(q));
+  }
+}
+function advanceQuiz(k){
+  const st=QSTATE[k],cfg=QUIZ[k];
+  if(st.i+1<cfg.qs.length){st.i++;st.wrong=0;renderQuiz(k,false);}
+  else{QDONE[k]=true;completed.add(k);state.unlocked=Math.max(state.unlocked,IDX[k]+1);renderJourney();save();
+    showOverlay(k,st.earned,cfg.qs.length);}
+}
+$("#quizRead").onclick=()=>{initAudio();sfx.click();const k=state.stage;
+  if(QUIZ[k]&&QSTATE[k])Speech.say(askClip(k));};
+
+/* ================= overlay / finale ================= */
+const NEXT_LABEL={play:"يلا على الملعب 🍕",write:"يلا نكتب ✍️",tf:"صح ولا غلط 🤔",listen:"يلا نسمع 👂",add:"يلا نجمع ➕",finale:"استلم الشهادة 🏆"};
+function showOverlay(k,earned,total){
+  $("#ovTitle").textContent=`خلصت ${TITLE[k]}!`;
+  $("#ovStars").innerHTML=Array.from({length:total},(_,i)=>`<span class="${i<earned?"":"empty"}" style="animation-delay:${i*.12}s">⭐</span>`).join("");
+  $("#ovNote").textContent=earned===total?"كل النجوم! انت أسطورة! 🌟":"النجمة ⭐ بتيجي لما تجاوب صح من أول مرة.";
+  $("#ovNext").innerHTML=NEXT_LABEL[NEXT[k]]||"التالي ⏭";
+  $("#overlay").classList.remove("hidden");
+  sfx.win();burst(innerWidth/2,innerHeight*.35,50);
+  Speech.say(`overlay_complete_${k}_prefix`);
+  $("#ovNext").focus();
+}
+$("#ovNext").onclick=()=>{sfx.click();$("#overlay").classList.add("hidden");goStage(NEXT[state.stage]||"finale");};
+$("#ovReplay").onclick=()=>{
+  sfx.click();$("#overlay").classList.add("hidden");
+  const k=state.stage;
+  if(k==="write")enterWrite();
+  else if(QUIZ[k]){initQuiz(k);renderQuiz(k,true);}
+};
+function finaleRead(){return ["finale_congrats_prefix","finale_congrats_tail"];}
+function renderFinale(){
+  completed.add("finale");renderJourney();
+  $("#finalStars").textContent=ar(state.stars);
+  try{$("#certDate").textContent="اتعملت يوم "+new Date().toLocaleDateString("ar-EG",{weekday:"long",day:"numeric",month:"long",year:"numeric"});}
+  catch(e){$("#certDate").textContent="";}
+  sfx.win();rain(150);burst(innerWidth/2,innerHeight*.3,40);
+  if(state.started)Speech.say(finaleRead());
+}
+$("#finaleRead").onclick=()=>{initAudio();sfx.click();Speech.say(finaleRead());};
+$("#backToPlay").onclick=()=>{sfx.click();goStage("play");};
+$("#replayAll").onclick=()=>{sfx.click();resetAll();};
+$("#printCert").onclick=()=>{initAudio();sfx.click();try{window.print();}catch(e){}};
+function drawStarShape(g,x,y,r,color){
+  g.save();g.translate(x,y);g.beginPath();
+  for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,rr=i%2?r*.45:r;g.lineTo(Math.cos(a)*rr,Math.sin(a)*rr);}
+  g.closePath();g.fillStyle=color;g.fill();g.restore();
+}
+$("#downloadCert").onclick=()=>{
+  initAudio();sfx.click();
+  try{
+    const c=document.createElement("canvas");c.width=1200;c.height=850;const g=c.getContext("2d");
+    g.fillStyle="#FFF7EC";g.fillRect(0,0,1200,850);
+    g.strokeStyle="#FFC53D";g.lineWidth=14;g.setLineDash([26,16]);g.strokeRect(30,30,1140,790);
+    g.setLineDash([]);g.strokeStyle="#FFE7A6";g.lineWidth=5;g.strokeRect(56,56,1088,738);
+    g.direction="rtl";g.textAlign="center";g.fillStyle="#B85E10";
+    g.font=`800 66px ${FONT}`;g.fillText("شهادة بطل الكسور",600,150);
+    g.fillStyle="#42260F";g.font=`700 34px ${FONT}`;
+    g.fillText("عرف النص والربع والثلث لحد العُشر",600,640);
+    g.fillText("واتدرّب يكتب الأرقام العربية بإيده وجمع الكسور",600,690);
+    g.fillStyle="#D22F22";g.font=`800 44px ${FONT}`;g.fillText("⭐ "+ar(state.stars)+" نجمة",600,760);
+    for(let i=0;i<7;i++)drawStarShape(g,300+i*100,200,22,FXC[i%FXC.length]);
+    const fin=()=>{try{const a=document.createElement("a");a.download="شهادة-بطل-الكسور.png";a.href=c.toDataURL("image/png");a.click();
+        Speech.say("finale_cert_downloaded");}catch(e){Speech.say("finale_cert_download_failed");}};
+    const img=new Image();
+    img.onload=()=>{g.drawImage(img,450,240,300,300);fin();};img.onerror=fin;
+    img.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(mascotSVG());
+  }catch(e){}
+};
+function resetAll(){
+  clearTimers();clearTimeout(advanceTimer);Speech.stop();
+  state.stars=0;state.unlocked=0;state.learnIndex=0;state.hl=0;
+  state.sandbox={food:"pizza",d:4,taken:new Set(),rot:0};
+  completed.clear();AWARDED.clear();resumeStage=null;try{localStorage.removeItem(SAVE_KEY);}catch(e){}
+  $("#startBtn").textContent="يلا نبدأ! 🚀";Object.keys(QUIZ).forEach(k=>{initQuiz(k);QDONE[k]=false;});
+  QDONE.write=false;WS.i=0;WS.earned=0;WS.wrong=0;WS.answered=false;
+  updateStars(false);goStage("welcome");
+}
+
+/* ================= global controls ================= */
+function syncSound(){
+  const b=$("#soundBtn");b.classList.toggle("off",muted);b.setAttribute("aria-pressed",String(!muted));
+  $("#soundIcon").textContent=muted?"🔇":"🔊";$("#soundLbl").textContent=muted?"مقفول":"الصوت";
+}
+$("#soundBtn").onclick=()=>{
+  initAudio();muted=!muted;try{localStorage.setItem("pz_mute",muted?"1":"0");}catch(e){}
+  if(muted){Speech.stop();Reader.done();scribStop();}
+  syncSound();
+  if(!muted){sfx.good();Speech.say("ui_sound_on");}
+};
+const RATES=[{r:.85,i:"🐢",l:"بطيء"},{r:1,i:"🙂",l:"عادي"},{r:1.15,i:"🐇",l:"سريع"}];
+let rateIdx=1;
+function syncRate(){const x=RATES[rateIdx];Speech.rate=x.r;Speech.audio.defaultPlaybackRate=x.r;Speech.audio.playbackRate=x.r;$("#rateIcon").textContent=x.i;$("#rateLbl").textContent=x.l;
+  try{localStorage.setItem("pz_rate",String(x.r));}catch(e){}}
+$("#rRate").onclick=()=>{initAudio();rateIdx=(rateIdx+1)%RATES.length;syncRate();sfx.click();Speech.say("ui_rate_changed");};
+$("#rRepeat").onclick=()=>{initAudio();sfx.click();if(Speech.last)Speech.say(Speech.last);else Speech.say(WELCOME_READ);};
+$("#rSkip").onclick=()=>{sfx.click();Speech.skip();};
+$("#restartBtn").onclick=()=>{initAudio();sfx.click();$("#confirmBox").classList.remove("hidden");Speech.say("ui_restart_confirm");};
+$("#cfYes").onclick=()=>{sfx.good();$("#confirmBox").classList.add("hidden");resetAll();};
+$("#cfNo").onclick=()=>{sfx.click();$("#confirmBox").classList.add("hidden");Speech.say("ui_restart_cancel");};
+addEventListener("pagehide",()=>{Speech.stop();scribStop();});
+document.addEventListener("visibilitychange",()=>{if(document.hidden){Speech.stop();scribStop();}});
+const unlock=()=>{initAudio();
+  if(!state.introHeard&&state.stage==="welcome"){state.introHeard=true;Speech.say(WELCOME_READ);}
+  document.removeEventListener("pointerdown",unlock);document.removeEventListener("keydown",unlock);};
+document.addEventListener("pointerdown",unlock);document.addEventListener("keydown",unlock);
+
+/* ================= init ================= */
+try{const r=parseFloat(localStorage.getItem("pz_rate"));if(r){const i=RATES.findIndex(x=>Math.abs(x.r-r)<.01);if(i>=0)rateIdx=i;}}catch(e){}
+restore();syncRate();syncSound();updateStars(false);renderJourney();updateTraceProgress();
+if(resumeStage)$("#startBtn").textContent="نكمّل من مكاننا ▶️";
+</script>
+</body>
+</html>
