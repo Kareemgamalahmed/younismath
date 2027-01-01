@@ -10,10 +10,29 @@ export type Database = {
   // Allows to automatically instantiate createClient with right options
   // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
   __InternalSupabase: {
-    PostgrestVersion: "14.17"
+    PostgrestVersion: "17.1"
   }
   public: {
     Tables: {
+      fractions_progress: {
+        Row: {
+          device_key_hash: string
+          progress: NonNullable<Json>
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          device_key_hash: string
+          progress?: NonNullable<Json>
+          updated_at?: string
+        }
+        Update: {
+          device_key_hash?: string
+          progress?: NonNullable<Json>
+          updated_at?: string
+        }
+        Relationships: []
+      }
       scores: {
         Row: {
           correct: number

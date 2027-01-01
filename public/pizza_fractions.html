@@ -391,6 +391,7 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
       <button id="restartBtn" class="icon-btn" aria-label="ابدأ من الأول"><span>🔁</span><small>من الأول</small></button>
     </div>
   </header>
+  <p id="progressStatus" role="status" style="text-align:center;font-size:.85rem;margin:4px 12px">جارٍ تحميل تقدّمك…</p>
   <nav class="journey" id="journey" aria-label="مراحل الرحلة"></nav>
 </div>
 
@@ -831,14 +832,76 @@ const state={stage:"welcome",started:false,introHeard:false,unlocked:0,stars:0,l
 const completed=new Set(),AWARDED=new Set();
 const QSTATE={},QDONE={};
 const SAVE_KEY="pz_progress";
-let resumeStage=null;
-function save(){try{localStorage.setItem(SAVE_KEY,JSON.stringify({stage:state.stage,unlocked:state.unlocked,stars:state.stars,
-  learnIndex:state.learnIndex,completed:[...completed],qdone:QDONE,awarded:[...AWARDED]}));}catch(e){}}
-function restore(){try{const s=JSON.parse(localStorage.getItem(SAVE_KEY));if(!s)return;
-  state.unlocked=clamp(s.unlocked|0,0,STAGES.length-1);state.stars=s.stars|0;state.learnIndex=clamp(s.learnIndex|0,0,8);
-  (s.completed||[]).forEach(k=>completed.add(k));(s.awarded||[]).forEach(k=>AWARDED.add(k));Object.assign(QDONE,s.qdone||{});
-  if(STAGES.includes(s.stage)&&s.stage!=="welcome")resumeStage=s.stage;}catch(e){}}
-function award(k,i,el){const id=k+":"+i;if(QDONE[k]||AWARDED.has(id))return;AWARDED.add(id);flyStar(el);save();}
+let resumeStage=null,progressReady=false,pendingProgress=null,savingProgress=false;
+const PROGRESS_API="/api/fractions-progress",DIRTY_KEY="pz_progress_pending";
+function progressStatus(text){$("#progressStatus").textContent=text;}
+function snapshot(){
+  const questions={write:{i:WS.i,wrong:WS.wrong,earned:WS.earned}};
+  for(const k of ["tf","listen","add"])if(QSTATE[k])questions[k]={i:QSTATE[k].i,wrong:QSTATE[k].wrong,earned:QSTATE[k].earned};
+  return {stage:state.stage,unlocked:state.unlocked,stars:state.stars,learnIndex:state.learnIndex,
+    completed:[...completed],qdone:{...QDONE},awarded:[...AWARDED],questions};
+}
+function save(){
+  if(!progressReady)return;
+  pendingProgress=snapshot();
+  let local=false;
+  try{localStorage.setItem(SAVE_KEY,JSON.stringify(pendingProgress));localStorage.setItem(DIRTY_KEY,"1");local=true;}catch(e){}
+  progressStatus(local?"تم الحفظ على الجهاز • جارٍ المزامنة…":"جارٍ حفظ تقدّمك…");
+  flushProgress(local);
+}
+async function flushProgress(local=true){
+  if(savingProgress||!pendingProgress)return;
+  savingProgress=true;
+  while(pendingProgress){
+    const next=pendingProgress;pendingProgress=null;
+    try{
+      const response=await fetch(PROGRESS_API,{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify(next),credentials:"same-origin",keepalive:true});
+      if(!response.ok)throw new Error("save");
+      if(!pendingProgress){try{localStorage.removeItem(DIRTY_KEY);}catch(e){}progressStatus("تم حفظ تقدّمك ✓");}
+    }catch(e){
+      pendingProgress=pendingProgress||next;
+      progressStatus(local?"محفوظ على هذا الجهاز • سنزامنه عند عودة الاتصال":"لم يتم الحفظ • أعد المحاولة عند عودة الاتصال");
+      break;
+    }
+  }
+  savingProgress=false;
+}
+function applyProgress(s){
+  if(!s||typeof s!=="object")return;
+  state.unlocked=clamp(s.unlocked|0,0,STAGES.length-1);state.stars=clamp(s.stars|0,0,1000);state.learnIndex=clamp(s.learnIndex|0,0,8);
+  completed.clear();AWARDED.clear();
+  (Array.isArray(s.completed)?s.completed:[]).filter(k=>STAGES.includes(k)).forEach(k=>completed.add(k));
+  (Array.isArray(s.awarded)?s.awarded:[]).filter(k=>/^(write|tf|listen|add):[0-6]$/.test(k)).forEach(k=>AWARDED.add(k));
+  for(const k of ["write","tf","listen","add"]){
+    QDONE[k]=s.qdone?.[k]===true;
+    const q=s.questions?.[k];
+    if(q){const max=k==="write"?WRITE_QS.length-1:QUIZ[k].qs.length-1;
+      const restored={i:clamp(q.i|0,0,max),wrong:clamp(q.wrong|0,0,10000),earned:clamp(q.earned|0,0,max+1),locked:false};
+      if(k==="write")Object.assign(WS,restored,{answered:false});else QSTATE[k]=restored;
+    }
+  }
+  resumeStage=STAGES.includes(s.stage)&&s.stage!=="welcome"?s.stage:null;
+}
+async function restore(){
+  $("#startBtn").disabled=true;
+  let local=null,dirty=false;
+  try{local=JSON.parse(localStorage.getItem(SAVE_KEY));dirty=localStorage.getItem(DIRTY_KEY)==="1";}catch(e){}
+  applyProgress(local);
+  try{
+    const response=await fetch(PROGRESS_API,{credentials:"same-origin",cache:"no-store"});
+    if(!response.ok)throw new Error("load");
+    const result=await response.json();
+    if(result.progress&&!dirty){applyProgress(result.progress);try{localStorage.setItem(SAVE_KEY,JSON.stringify(result.progress));}catch(e){}}
+    progressStatus("تقدّمك يُحفظ تلقائيًا ✓");
+    progressReady=true;
+    if(local&&(dirty||!result.progress))save();
+  }catch(e){progressStatus(local?"تم استرجاع تقدّمك من هذا الجهاز • لا يوجد اتصال":"سنحفظ تقدّمك على هذا الجهاز عند اللعب");progressReady=true;}
+  updateStars(false);renderJourney();
+  $("#startBtn").textContent=resumeStage?"نكمّل من مكاننا ▶️":"يلا نبدأ! 🚀";
+  $("#startBtn").disabled=false;
+}
+addEventListener("online",async()=>{try{const response=await fetch(PROGRESS_API,{credentials:"same-origin",cache:"no-store"});if(response.ok)flushProgress();}catch(e){}});
+function award(k,i,el){const id=k+":"+i;if(QDONE[k]||AWARDED.has(id))return false;AWARDED.add(id);flyStar(el);save();return true;}
 let advanceTimer=null;
 function scheduleAdvance(fn,ms){clearTimeout(advanceTimer);advanceTimer=setTimeout(fn,ms);}
 function updateStars(bump=true){$("#starCount").textContent=ar(state.stars);
@@ -858,6 +921,7 @@ function renderJourney(){
   NODES.forEach(n=>{
     const locked=IDX[n.k]>state.unlocked;
     const b=document.createElement("button");
+    b.disabled=!progressReady;
     b.className="j-node"+(state.stage===n.k?" current":"")+(completed.has(n.k)?" done":"")+(locked?" locked":"");
     if(state.stage===n.k)b.setAttribute("aria-current","step");
     b.innerHTML=`<span class="j-ico">${n.ico}${n.num?`<span class="j-num">${n.num}</span>`:""}</span><small>${n.lbl}</small>`;
@@ -1094,7 +1158,8 @@ const WS={i:0,wrong:0,earned:0,answered:false};
 const writeQ=()=>WRITE_QS[WS.i];
 function writeQSpeech(){return ["quiz_write_prompt_"+writeQ().food];}
 function enterWrite(){
-  WS.i=0;WS.earned=0;renderWrite(false);
+  if(QDONE.write){WS.i=0;WS.earned=0;}
+  const wrong=WS.wrong;renderWrite(false);WS.wrong=wrong;
   Speech.say([STAGE_CLIP.write,"quiz_write_stage_extra",...writeQSpeech()]);
 }
 function renderWrite(autoSpeak=true){
@@ -1134,7 +1199,8 @@ function answerWrite(btn,o,q){
   if(o.ok){
     WS.answered=true;btn.classList.add("correct");
     $$("#writeOptions .opt").forEach(b=>b.disabled=true);
-    if(!WS.wrong){WS.earned++;award("write",WS.i,btn);}
+    if(!WS.wrong&&award("write",WS.i,btn))WS.earned++;
+    save();
     card.classList.add("state-good");stamp($("#writeStamp"),"صح!","good");sfx.good();
     const r=btn.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,30);
     $("#writeFb").hidden=false;$("#writeFb").className="qfeedback happy";
@@ -1143,7 +1209,7 @@ function answerWrite(btn,o,q){
     enableTrace();
     Speech.say(["ui_praise_correct","quiz_write_why_"+(WS.i+1),"quiz_write_trace_invite"]);
   }else{
-    WS.wrong++;btn.classList.add("dead");btn.disabled=true;
+    WS.wrong++;save();btn.classList.add("dead");btn.disabled=true;
     card.classList.add("state-bad");card.classList.remove("shake");void card.offsetWidth;card.classList.add("shake");
     stamp($("#writeStamp"),"غلط","bad");sfx.bad();
     later(()=>card.classList.remove("state-bad"),1400);
@@ -1155,7 +1221,7 @@ function answerWrite(btn,o,q){
 }
 function advanceWrite(){
   clearTimeout(advanceTimer);
-  if(WS.i+1<WRITE_QS.length){WS.i++;renderWrite(true);}
+  if(WS.i+1<WRITE_QS.length){WS.i++;renderWrite(true);save();}
   else{QDONE.write=true;completed.add("write");state.unlocked=Math.max(state.unlocked,IDX.write+1);renderJourney();save();
     showOverlay("write",WS.earned,WRITE_QS.length);}
 }
@@ -1258,7 +1324,8 @@ function answer(k,btn,o,q){
     st.locked=true;btn.classList.add("correct");
     $$("#quizOptions .opt").forEach(b=>b.disabled=true);
     if(o.reveal)btn.insertAdjacentHTML("beforeend",`<small class="opt-name">${o.reveal}</small>`);
-    if(!st.wrong){st.earned++;award(k,st.i,btn);}
+    if(!st.wrong&&award(k,st.i,btn))st.earned++;
+    save();
     card.classList.remove("state-bad");card.classList.add("state-good");
     stamp($("#quizStamp"),"صح!","good");sfx.good();
     const r=btn.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,30);
@@ -1270,7 +1337,7 @@ function answer(k,btn,o,q){
     Speech.say(QSAY[k].good(q,st.i),()=>scheduleAdvance(()=>advanceQuiz(k),1200));
     $("#fbNext").onclick=()=>{sfx.click();clearTimeout(advanceTimer);advanceQuiz(k);};
   }else{
-    st.wrong++;btn.classList.add("dead");btn.disabled=true;
+    st.wrong++;save();btn.classList.add("dead");btn.disabled=true;
     card.classList.remove("state-good");card.classList.add("state-bad");
     card.classList.remove("shake");void card.offsetWidth;card.classList.add("shake");
     stamp($("#quizStamp"),"غلط","bad");sfx.bad();
@@ -1282,7 +1349,7 @@ function answer(k,btn,o,q){
 }
 function advanceQuiz(k){
   const st=QSTATE[k],cfg=QUIZ[k];
-  if(st.i+1<cfg.qs.length){st.i++;st.wrong=0;renderQuiz(k,false);}
+  if(st.i+1<cfg.qs.length){st.i++;st.wrong=0;renderQuiz(k,false);save();}
   else{QDONE[k]=true;completed.add(k);state.unlocked=Math.max(state.unlocked,IDX[k]+1);renderJourney();save();
     showOverlay(k,st.earned,cfg.qs.length);}
 }
@@ -1387,8 +1454,7 @@ document.addEventListener("pointerdown",unlock);document.addEventListener("keydo
 
 /* ================= init ================= */
 try{const r=parseFloat(localStorage.getItem("pz_rate"));if(r){const i=RATES.findIndex(x=>Math.abs(x.r-r)<.01);if(i>=0)rateIdx=i;}}catch(e){}
-restore();syncRate();syncSound();updateStars(false);renderJourney();updateTraceProgress();
-if(resumeStage)$("#startBtn").textContent="نكمّل من مكاننا ▶️";
+syncRate();syncSound();updateStars(false);renderJourney();updateTraceProgress();restore();
 </script>
 </body>
 </html>

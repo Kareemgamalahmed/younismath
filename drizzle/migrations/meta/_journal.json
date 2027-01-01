@@ -15,6 +15,13 @@
       "when": 1796577735617,
       "tag": "0001_remove_public_score_reads",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1798826520803,
+      "tag": "0002_save_fractions_device_progress",
+      "breakpoints": true
     }
   ]
 }

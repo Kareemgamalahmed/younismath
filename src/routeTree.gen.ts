@@ -20,6 +20,7 @@ import { Route as NourRouteImport } from './routes/nour'
 import { Route as ParentRouteImport } from './routes/parent'
 import { Route as RaceRouteImport } from './routes/race'
 import { Route as TraceRouteImport } from './routes/trace'
+import { Route as ApiFractionsProgressRouteImport } from './routes/api/fractions-progress'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -76,6 +77,11 @@ const TraceRoute = TraceRouteImport.update({
   path: '/trace',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiFractionsProgressRoute = ApiFractionsProgressRouteImport.update({
+  id: '/api/fractions-progress',
+  path: '/api/fractions-progress',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -89,6 +95,7 @@ export interface FileRoutesByFullPath {
   '/parent': typeof ParentRoute
   '/race': typeof RaceRoute
   '/trace': typeof TraceRoute
+  '/api/fractions-progress': typeof ApiFractionsProgressRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -102,6 +109,7 @@ export interface FileRoutesByTo {
   '/parent': typeof ParentRoute
   '/race': typeof RaceRoute
   '/trace': typeof TraceRoute
+  '/api/fractions-progress': typeof ApiFractionsProgressRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -116,6 +124,7 @@ export interface FileRoutesById {
   '/parent': typeof ParentRoute
   '/race': typeof RaceRoute
   '/trace': typeof TraceRoute
+  '/api/fractions-progress': typeof ApiFractionsProgressRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -131,6 +140,7 @@ export interface FileRouteTypes {
     | '/parent'
     | '/race'
     | '/trace'
+    | '/api/fractions-progress'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -144,6 +154,7 @@ export interface FileRouteTypes {
     | '/parent'
     | '/race'
     | '/trace'
+    | '/api/fractions-progress'
   id:
     | '__root__'
     | '/'
@@ -157,6 +168,7 @@ export interface FileRouteTypes {
     | '/parent'
     | '/race'
     | '/trace'
+    | '/api/fractions-progress'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -171,6 +183,7 @@ export interface RootRouteChildren {
   ParentRoute: typeof ParentRoute
   RaceRoute: typeof RaceRoute
   TraceRoute: typeof TraceRoute
+  ApiFractionsProgressRoute: typeof ApiFractionsProgressRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -252,6 +265,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TraceRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/fractions-progress': {
+      id: '/api/fractions-progress'
+      path: '/api/fractions-progress'
+      fullPath: '/api/fractions-progress'
+      preLoaderRoute: typeof ApiFractionsProgressRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -267,6 +287,7 @@ const rootRouteChildren: RootRouteChildren = {
   ParentRoute: ParentRoute,
   RaceRoute: RaceRoute,
   TraceRoute: TraceRoute,
+  ApiFractionsProgressRoute: ApiFractionsProgressRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
